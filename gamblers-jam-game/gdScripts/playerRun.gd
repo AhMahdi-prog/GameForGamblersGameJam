@@ -11,7 +11,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = Input.get_vector("goLeft", "goRight", "goUp", "goDown")
 	speed = 200.0
-	if Input.is_action_just_pressed("shift"):
+	if Input.is_action_pressed("shift"):
 		speed = 400.0
 	
 	velocity = direction * speed
