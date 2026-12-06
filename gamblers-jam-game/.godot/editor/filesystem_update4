@@ -1,1 +1,9 @@
 res://CSharpScripts/showCSharpScriptsFolder.txt
+res://addons/ShowAddonsFolder.txt
+res://assets/fonts/showFontsFolder.txt
+res://assets/Models/showModelsFolder.txt
+res://assets/music/showMusicFolder.txt
+res://assets/scenes/ShowScenesFolder.txt
+res://assets/sprites/ShowSpritesFolder.txt
+res://gdScripts/showgDScriptsFolder.txt
+res://assets/scenes/menu.tscn
