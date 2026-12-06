@@ -1,0 +1,1 @@
+This folder should contain all the scenes that are being used to create the game.
