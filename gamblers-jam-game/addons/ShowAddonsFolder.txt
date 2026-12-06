@@ -1,1 +1,2 @@
-This file is here so that the folders are visible on Github.
+This folder should contain all the addons that are required to make the game work or for general us.
+Ex. the hackatime plugin/addon should be added here.
