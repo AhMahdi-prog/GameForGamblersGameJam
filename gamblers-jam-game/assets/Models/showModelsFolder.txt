@@ -1,0 +1,2 @@
+This folder should contain all external models, packs, assets that are being used to create the game.
+Ex. If I were to install a kenney.nl kit that I wanted to use then I would place the things that are inside kit inside of this folder.
