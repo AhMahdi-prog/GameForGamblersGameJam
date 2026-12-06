@@ -1,2 +1,1 @@
-This folder should be a placeholder so
-that it is visible on github.
+This file is here so that the folders are visible on Github.
