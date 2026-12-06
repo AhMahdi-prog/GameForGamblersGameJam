@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cavqtjg5epmvg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jmyi"]
+size = Vector2(419, 330)
+
+[node name="Node2D" type="Node2D" unique_id=1177754999]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=997744775]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1628777520]
+position = Vector2(554.5, 281)
+shape = SubResource("RectangleShape2D_0jmyi")
+debug_color = Color(0, 0, 0, 1)
