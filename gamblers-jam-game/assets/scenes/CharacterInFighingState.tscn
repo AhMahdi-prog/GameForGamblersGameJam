@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://p8wxnojuicvj"]
 
-[ext_resource type="Script" path="res://gdScripts/playerRun.gd" id="1_rqn2m"]
+[ext_resource type="Script" uid="uid://crr52iqlt2v6y" path="res://gdScripts/playerRun.gd" id="1_rqn2m"]
+[ext_resource type="Script" uid="uid://bv35bp68k86gx" path="res://gdScripts/healthBar.gd" id="2_34wgu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6d2h"]
 
@@ -13,7 +14,25 @@ shape = SubResource("RectangleShape2D_g6d2h")
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=481133285]
 
 [node name="ColorRect" type="ColorRect" parent="CollisionShape2D/Sprite2D" unique_id=906567428]
+anchors_preset = -1
+anchor_top = -4.0
 offset_left = -24.0
-offset_top = -24.0
+offset_top = -44.0
 offset_right = 16.0
-offset_bottom = 16.0
+offset_bottom = -8.0
+
+[node name="healthBar" type="Node2D" parent="." unique_id=475395927]
+
+[node name="RedBar" type="ColorRect" parent="healthBar" unique_id=958597330]
+offset_left = -24.0
+offset_top = -72.0
+offset_right = 16.0
+offset_bottom = -32.0
+color = Color(0.628596, 0.058711044, 0.10261782, 1)
+script = ExtResource("2_34wgu")
+
+[node name="GreenBar" type="ColorRect" parent="healthBar/RedBar" unique_id=2111911413]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0.479658, 0.1642816, 1)
