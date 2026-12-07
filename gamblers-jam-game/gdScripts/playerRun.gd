@@ -2,7 +2,6 @@ extends CharacterBody2D
 
 var speedLimit : float = 0.0
 var speed : float = 0.0
-var health : int = 100
 var speedIncrement := 20.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,7 +27,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	
-	velocity = direction * speed
+	velocity = direction * speed 
 	
 	move_and_slide()
 # Work for Ahmad -> make a UI/leveling System, healthBar
