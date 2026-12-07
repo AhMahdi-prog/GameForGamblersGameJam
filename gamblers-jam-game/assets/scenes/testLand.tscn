@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://o5y0ejg616ch"]
+
+[ext_resource type="PackedScene" uid="uid://p8wxnojuicvj" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_764en"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jmyi"]
+size = Vector2(1208, 16)
+
+[node name="Node2D" type="Node2D" unique_id=964583383]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1380913156]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1750971322]
+position = Vector2(0, 192)
+shape = SubResource("RectangleShape2D_0jmyi")
+debug_color = Color(0, 0.93830025, 0.20004314, 0.41960785)
+
+[node name="CharacterBody2D" parent="." unique_id=278356855 instance=ExtResource("1_764en")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=833917387]
