@@ -1,11 +1,6 @@
+res://assets/scenes/level1.tscn
+res://assets/scenes/cutting_board.tscn
 res://assets/scenes/CharacterInFighingState.tscn
 res://gdScripts/playerRun.gd
 res://assets/scenes/pickandthrow.gd
-res://assets/scenes/level1.tscn
-res://cucumber.tscn
-res://assets/scenes/cutting_board.tscn
-res://assets/scenes/cucumber.tscn
-res://assets/scenes/main.tscn
-res://assets/scenes/cutting_board.gd
-res://assets/scenes/stove.tscn
 res://assets/scenes/stove.gd

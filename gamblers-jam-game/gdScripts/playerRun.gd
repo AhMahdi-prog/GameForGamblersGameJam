@@ -3,6 +3,7 @@ extends CharacterBody2D
 var speedLimit : float = 0.0
 var speed : float = 0.0
 var speedIncrement := 20.0
+@onready var animated_sprite_2d: AnimatedSprite2D = $CollisionShape2D/AnimatedSprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	motion_mode = MOTION_MODE_FLOATING
@@ -17,8 +18,23 @@ func _physics_process(delta: float) -> void:
 	speedLimit = 200.0
 	if Input.is_action_pressed("shift"):
 		speedLimit = 400.0
+		
+	if Input.is_action_just_pressed("goRight"):
+		animated_sprite_2d.flip_h = false
+		animated_sprite_2d.play("sideWalk")
+	elif Input.is_action_just_pressed("goLeft"):
+		animated_sprite_2d.flip_h = true
+		animated_sprite_2d.play("sideWalk")
+	elif Input.is_action_just_pressed("goDown"):
+		animated_sprite_2d.play("frontWalk")
+	elif Input.is_action_just_pressed("goUp"):
+		animated_sprite_2d.play("backWalk")
+	
+	
+		
 	
 	if direction == Vector2.ZERO:
+		animated_sprite_2d.pause()
 		speedLimit = 0.0
 	if speedLimit > speed:
 		speed += speedIncrement

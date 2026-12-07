@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dstwnb5a3auyn"]
 
 [ext_resource type="Texture2D" uid="uid://bjprn3s62diqa" path="res://assets/sprites/stove.png" id="1_5yxr4"]
-[ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://assets/scenes/stove.gd" id="1_jh2py"]
+[ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://assets/scenes/stove.gd" id="1_neh28"]
 [ext_resource type="Texture2D" uid="uid://0nm6i30r00pu" path="res://assets/sprites/qPrompt.png" id="2_5yxr4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n7bx4"]
 radius = 21.0
 
 [node name="Stove" type="Node2D" unique_id=311789046 groups=["cuttingBoard_Appliance"]]
-script = ExtResource("1_jh2py")
+script = ExtResource("1_neh28")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=659895709]
 scale = Vector2(0.2890625, 0.2890625)
