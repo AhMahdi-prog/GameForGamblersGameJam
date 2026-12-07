@@ -1,6 +1,0 @@
-res://assets/scenes/testLand.tscn
-res://gdScripts/playerRun.gd
-res://assets/scenes/EnemyTest.tscn
-res://assets/scenes/CharacterInFighingState.tscn
-res://gdScripts/healthBar.gd
-res://gdScripts/enemy.gd
