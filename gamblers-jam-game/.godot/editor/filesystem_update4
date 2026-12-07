@@ -7,3 +7,6 @@ res://assets/scenes/ShowScenesFolder.txt
 res://assets/sprites/ShowSpritesFolder.txt
 res://gdScripts/showgDScriptsFolder.txt
 res://assets/scenes/menu.tscn
+res://gdScripts/playerRun.gd
+res://assets/scenes/testLand.tscn
+res://assets/scenes/CharacterInFighingState.tscn
