@@ -1,11 +1,3 @@
-<<<<<<< Updated upstream
-res://CSharpScripts/showCSharpScriptsFolder.txt
-=======
-res://assets/scenes/testLand.tscn
-res://gdScripts/playerRun.gd
-res://assets/scenes/EnemyTest.tscn
-res://assets/scenes/CharacterInFighingState.tscn
-res://gdScripts/healthBar.gd
 res://gdScripts/enemy.gd
-res://gdScripts/ConnectPlayerToEnemy.gd
->>>>>>> Stashed changes
+res://gdScripts/playerRun.gd
+res://assets/scenes/CharacterInFighingState.tscn

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://daudyyair0fws"]
 
-[ext_resource type="Script" uid="uid://crr52iqlt2v6y" path="res://gdScripts/playerRun.gd" id="1_rqn2m"]
-[ext_resource type="Script" uid="uid://bv35bp68k86gx" path="res://gdScripts/healthBar.gd" id="2_34wgu"]
+[ext_resource type="Script" uid="uid://bv4q2p7yysnnl" path="res://gdScripts/playerRun.gd" id="1_rqn2m"]
+[ext_resource type="Script" uid="uid://bwr6trrk6kkkw" path="res://gdScripts/healthBar.gd" id="2_34wgu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6d2h"]
 
