@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://b4qu17iqxjnik"]
 
+[ext_resource type="Script" uid="uid://bqtnesnc6sybq" path="res://gdScripts/enemy.gd" id="1_oc56e"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6d2h"]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1634361938]
+script = ExtResource("1_oc56e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2136750934]
 shape = SubResource("RectangleShape2D_g6d2h")
@@ -14,3 +17,5 @@ position = Vector2(-16, -24)
 offset_right = 40.0
 offset_bottom = 40.0
 color = Color(1.92523e-07, 0.7064001, 0.7064003, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=1522251444]
