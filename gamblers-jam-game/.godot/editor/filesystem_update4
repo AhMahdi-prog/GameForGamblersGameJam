@@ -1,8 +1,3 @@
-res://assets/scenes/level1.tscn
 res://gdScripts/playerRun.gd
-res://assets/scenes/cucumber.tscn
 res://assets/scenes/stove.gd
-res://assets/scenes/rawMeat.tscn
-res://assets/scenes/stove.tscn
 res://assets/scenes/pickandthrow.gd
-res://assets/scenes/menu.tscn

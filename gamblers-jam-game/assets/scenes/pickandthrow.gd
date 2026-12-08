@@ -30,8 +30,8 @@ func _process(delta: float) -> void:
 		if(appliance.is_active == true or appliance.foodOnMe):
 			print("appliance is already full")
 			holdingItem = true
-			simulatingThrow = true
-			appliance.is_active = true
+			simulatingThrow = false
+			
 		else:
 			print("should be thrown onto appliance")
 			food_node.position = appliance.position + Vector2(0,height)

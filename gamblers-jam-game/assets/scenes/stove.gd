@@ -22,13 +22,21 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("applianceInteract"):
 			started = true
 			print("work!")
-			if(foodOnMe.is_in_group("rawFood")):
+			if(foodOnMe != null and foodOnMe.is_in_group("rawFood")):
 				startProcess()
 			else:
 				print("already cooked")
 				$AudioStreamPlayer2D.stream = INCORRECT_THING
 				$AudioStreamPlayer2D.play()
+				
+				foodOnMe.scale = Vector2(1.0, 1.0)
+				started = false
+				is_active = false
+	
 			
+
+				foodOnMe = null
+						
 
 	pass
 	

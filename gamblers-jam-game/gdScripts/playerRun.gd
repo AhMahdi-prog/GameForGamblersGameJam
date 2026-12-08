@@ -36,6 +36,9 @@ func _physics_process(delta: float) -> void:
 	
 	if direction == Vector2.ZERO:
 		animated_sprite_2d.pause()
+		animated_sprite_2d.stop()
+		animated_sprite_2d.frame = 0
+		animated_sprite_2d.frame_progress = 0.0
 		speedLimit = 0.0
 	if speedLimit > speed:
 		speed += speedIncrement
