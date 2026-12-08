@@ -3,9 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://bjprn3s62diqa" path="res://assets/sprites/stove.png" id="1_5yxr4"]
 [ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://assets/scenes/stove.gd" id="1_neh28"]
 [ext_resource type="Texture2D" uid="uid://0nm6i30r00pu" path="res://assets/sprites/qPrompt.png" id="2_5yxr4"]
+[ext_resource type="AudioStream" uid="uid://5pndyqn1t7du" path="res://assets/music/finishCooking.wav" id="4_mhurc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhurc"]
+size = Vector2(79.5, 86)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n7bx4"]
-radius = 21.0
+radius = 32.06244
 
 [node name="Stove" type="Node2D" unique_id=311789046 groups=["cuttingBoard_Appliance"]]
 script = ExtResource("1_neh28")
@@ -24,7 +28,15 @@ texture = ExtResource("2_5yxr4")
 [node name="Area2D" type="Area2D" parent="." unique_id=1472469464]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1890379587]
-position = Vector2(0, -1)
+position = Vector2(0.25, 0)
+shape = SubResource("RectangleShape2D_mhurc")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1247802930]
+stream = ExtResource("4_mhurc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=39094410]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1109788572]
 shape = SubResource("CircleShape2D_n7bx4")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -18,17 +18,18 @@ func _physics_process(delta: float) -> void:
 	speedLimit = 200.0
 	if Input.is_action_pressed("shift"):
 		speedLimit = 400.0
-		
-	if Input.is_action_just_pressed("goRight"):
+
+	if Input.is_action_pressed("goDown"):
+		animated_sprite_2d.play("frontWalk")
+	elif Input.is_action_pressed("goUp"):
+		animated_sprite_2d.play("backWalk")
+	elif Input.is_action_pressed("goRight"):
 		animated_sprite_2d.flip_h = false
 		animated_sprite_2d.play("sideWalk")
-	elif Input.is_action_just_pressed("goLeft"):
+	elif Input.is_action_pressed("goLeft"):
 		animated_sprite_2d.flip_h = true
 		animated_sprite_2d.play("sideWalk")
-	elif Input.is_action_just_pressed("goDown"):
-		animated_sprite_2d.play("frontWalk")
-	elif Input.is_action_just_pressed("goUp"):
-		animated_sprite_2d.play("backWalk")
+
 	
 	
 		
@@ -46,4 +47,4 @@ func _physics_process(delta: float) -> void:
 	velocity = direction * speed 
 	
 	move_and_slide()
-# Work for Ahmad -> make a UI/leveling System, healthBar
+#

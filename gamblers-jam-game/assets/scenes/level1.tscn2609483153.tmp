@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://wfmbso8h34dt"]
+
+[ext_resource type="PackedScene" uid="uid://p8wxnojuicvj" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_14qug"]
+[ext_resource type="PackedScene" uid="uid://b0gdq74lveh64" path="res://assets/scenes/rawMeat.tscn" id="2_4g7pb"]
+[ext_resource type="PackedScene" uid="uid://dstwnb5a3auyn" path="res://assets/scenes/stove.tscn" id="3_0ejtv"]
+
+[node name="Level1" type="Node2D" unique_id=2027065267]
+
+[node name="CharacterBody2D" parent="." unique_id=278356855 instance=ExtResource("1_14qug")]
+position = Vector2(1, -1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=244013054]
+z_index = -6
+position = Vector2(7, 3)
+zoom = Vector2(2, 2)
+
+[node name="Cucumber" parent="." unique_id=1546290445 instance=ExtResource("2_4g7pb")]
+position = Vector2(117, -83)
+
+[node name="Cucumber2" parent="." unique_id=224081543 instance=ExtResource("2_4g7pb")]
+position = Vector2(179, -84)
+
+[node name="Cucumber3" parent="." unique_id=1510477045 instance=ExtResource("2_4g7pb")]
+position = Vector2(239, -86)
+
+[node name="CuttingBoard" parent="." unique_id=311789046 instance=ExtResource("3_0ejtv")]
+position = Vector2(-113, -50)
+
+[node name="CuttingBoard2" parent="." unique_id=2012724465 instance=ExtResource("3_0ejtv")]
+position = Vector2(-196, -63)

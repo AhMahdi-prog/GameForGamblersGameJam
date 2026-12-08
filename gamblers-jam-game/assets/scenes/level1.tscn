@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://wfmbso8h34dt"]
 
 [ext_resource type="PackedScene" uid="uid://p8wxnojuicvj" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_14qug"]
-[ext_resource type="PackedScene" uid="uid://b0gdq74lveh64" path="res://assets/scenes/cucumber.tscn" id="2_4g7pb"]
+[ext_resource type="PackedScene" uid="uid://b0gdq74lveh64" path="res://assets/scenes/rawMeat.tscn" id="2_4g7pb"]
 [ext_resource type="PackedScene" uid="uid://dstwnb5a3auyn" path="res://assets/scenes/stove.tscn" id="3_0ejtv"]
 
 [node name="Level1" type="Node2D" unique_id=2027065267]
@@ -12,7 +12,7 @@ position = Vector2(1, -1)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=244013054]
 z_index = -6
 position = Vector2(7, 3)
-zoom = Vector2(3, 3)
+zoom = Vector2(2, 2)
 
 [node name="Cucumber" parent="." unique_id=1546290445 instance=ExtResource("2_4g7pb")]
 position = Vector2(117, -83)

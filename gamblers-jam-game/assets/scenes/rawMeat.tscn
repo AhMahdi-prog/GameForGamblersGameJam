@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
 radius = 21.0
 
-[node name="Cucumber" type="Node2D" unique_id=1546290445 groups=["rawFood"]]
+[node name="RawMeat" type="Node2D" unique_id=1546290445 groups=["meat", "rawFood"]]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=342258427]
 scale = Vector2(0.2890625, 0.2890625)

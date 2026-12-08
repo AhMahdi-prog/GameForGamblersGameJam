@@ -5,10 +5,13 @@ var food_highlight
 var frame: bool = false
 var target_pos = Vector2(0.0, 0.0)
 var xBeforeThrow = 0
-var height = -25
+var height = -35
 var holdingItem = false
 var simulatingThrow = false
 var rate = 14
+
+
+
 
 var appliance
 # Called when the node enters the scene tree for the first time.
@@ -24,12 +27,15 @@ func _process(delta: float) -> void:
 	
 
 	if(simulatingThrow and appliance != null):
-		if(appliance.is_active == true):
+		if(appliance.is_active == true or appliance.foodOnMe):
 			print("appliance is already full")
+			holdingItem = true
+			simulatingThrow = true
+			appliance.is_active = true
 		else:
 			print("should be thrown onto appliance")
 			food_node.position = appliance.position + Vector2(0,height)
-			food_node.scale = Vector2(0.8, 0.8)
+			
 			holdingItem = false
 			simulatingThrow = false
 			appliance.is_active = true
@@ -62,6 +68,9 @@ func _process(delta: float) -> void:
 			print("pick me up")
 			food_node.get_node("Flashing2").visible = false
 			holdingItem = true
+			
+			if(appliance != null and appliance.is_active):
+				appliance.is_active = false
 		
 	
 		
@@ -78,12 +87,12 @@ func _on_area_entered(area: Area2D) -> void:
 		appliance.get_node("Flashing").visible = true
 		print("entered stove")
 		
-	if area.get_parent().is_in_group("rawFood") and !holdingItem:
+	if (area.get_parent().is_in_group("rawFood") or area.get_parent().is_in_group("cookedFood")) and !holdingItem:
 		print("cucumber area")
 		food_node = area.get_parent()
 		food_highlight = food_node.get_node("Flashing")
 		food_node.get_node("Flashing2").visible = true
-		# Example: Change its color to prove you have the reference
+		
 		
 	pass # Replace with function body.
 

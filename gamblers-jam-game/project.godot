@@ -28,6 +28,9 @@ project/assembly_name="GamblersJamGame"
 
 cuttingBoard_Appliance=""
 rawFood=""
+meat=""
+cookedFood=""
+midCookFood=""
 
 [input]
 
