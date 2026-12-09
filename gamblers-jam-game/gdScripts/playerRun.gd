@@ -2,7 +2,10 @@ extends CharacterBody2D
 
 var speedLimit : float = 0.0
 var speed : float = 0.0
+var cSpeed: Vector2 = Vector2(0,0)
 var speedIncrement := 20.0
+var accel = 12
+var reduce = 1
 @onready var animated_sprite_2d: AnimatedSprite2D = $CollisionShape2D/AnimatedSprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -40,14 +43,28 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.frame = 0
 		animated_sprite_2d.frame_progress = 0.0
 		speedLimit = 0.0
-	if speedLimit > speed:
-		speed += speedIncrement
-	if speedLimit < speed:
-		speed -= speedIncrement
 	
+		
+	if(direction.x > 0):
+		cSpeed.x = lerp(cSpeed.x,speedLimit,accel*delta)
+	elif(direction.x < 0):
+		cSpeed.x = lerp(cSpeed.x,-speedLimit,accel*delta)
+	else:
+		cSpeed.x = lerp(cSpeed.x,0.0,accel*delta)
 	
+	if(direction.y > 0):
+		cSpeed.y = lerp(cSpeed.y,speedLimit,accel*delta)
+	elif(direction.y < 0):
+		cSpeed.y = lerp(cSpeed.y,-speedLimit,accel*delta)
+	else:
+		cSpeed.y = lerp(cSpeed.y,0.0,accel*delta)
 	
-	velocity = direction * speed 
+	if(direction.y != 0 and direction.x != 0):
+		reduce = 0.707
+	else:
+		reduce = 1
+	
+	velocity = cSpeed * reduce
 	
 	move_and_slide()
 #
