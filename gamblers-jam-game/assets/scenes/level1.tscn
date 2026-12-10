@@ -16,7 +16,7 @@ position = Vector2(7, 3)
 zoom = Vector2(2, 2)
 
 [node name="StoveGUI" parent="Camera2D" unique_id=1825808060 instance=ExtResource("2_6khq1")]
-position = Vector2(-8, 224)
+position = Vector2(-7.000001, 224)
 
 [node name="Cucumber" parent="." unique_id=1546290445 instance=ExtResource("2_4g7pb")]
 position = Vector2(117, -83)
