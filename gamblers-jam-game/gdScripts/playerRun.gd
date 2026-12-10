@@ -18,9 +18,9 @@ func _physics_process(delta: float) -> void:
 	var direction: Vector2 = Input.get_vector("goLeft", "goRight", "goUp", "goDown")
 	
 	
-	speedLimit = 200.0
+	speedLimit = 160.0
 	if Input.is_action_pressed("shift"):
-		speedLimit = 400.0
+		speedLimit = 300.0
 
 	if Input.is_action_pressed("goDown"):
 		animated_sprite_2d.play("frontWalk")
@@ -46,16 +46,16 @@ func _physics_process(delta: float) -> void:
 	
 		
 	if(direction.x > 0):
-		cSpeed.x = lerp(cSpeed.x,speedLimit,accel*delta)
+		cSpeed.x = lerp(cSpeed.x,speedLimit*reduce,accel*delta)
 	elif(direction.x < 0):
-		cSpeed.x = lerp(cSpeed.x,-speedLimit,accel*delta)
+		cSpeed.x = lerp(cSpeed.x,-speedLimit*reduce,accel*delta)
 	else:
 		cSpeed.x = lerp(cSpeed.x,0.0,accel*delta)
 	
 	if(direction.y > 0):
-		cSpeed.y = lerp(cSpeed.y,speedLimit,accel*delta)
+		cSpeed.y = lerp(cSpeed.y,speedLimit*reduce,accel*delta)
 	elif(direction.y < 0):
-		cSpeed.y = lerp(cSpeed.y,-speedLimit,accel*delta)
+		cSpeed.y = lerp(cSpeed.y,-speedLimit*reduce,accel*delta)
 	else:
 		cSpeed.y = lerp(cSpeed.y,0.0,accel*delta)
 	
@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		reduce = 1
 	
-	velocity = cSpeed * reduce
+	velocity = cSpeed
 	
 	move_and_slide()
 #

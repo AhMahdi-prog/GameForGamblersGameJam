@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://crr52iqlt2v6y" path="res://gdScripts/playerRun.gd" id="1_rqn2m"]
 [ext_resource type="Texture2D" uid="uid://besc753muvgl" path="res://assets/sprites/test spritesheet 2 png.png" id="2_011tb"]
-[ext_resource type="Script" uid="uid://dotfp08i22mmm" path="res://assets/scenes/pickandthrow.gd" id="2_34wgu"]
+[ext_resource type="Script" uid="uid://dotfp08i22mmm" path="res://gdScripts/pickandthrow.gd" id="2_34wgu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ixch1"]
 height = 62.0
@@ -102,8 +102,9 @@ animations = [{
 "speed": 12.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
-radius = 33.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mhurc"]
+radius = 19.0
+height = 68.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=278356855]
 script = ExtResource("1_rqn2m")
@@ -121,7 +122,7 @@ frame_progress = 0.4644619
 script = ExtResource("2_34wgu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableArea" unique_id=1783584262]
-shape = SubResource("CircleShape2D_3mldf")
+shape = SubResource("CapsuleShape2D_mhurc")
 
 [connection signal="area_entered" from="InteractableArea" to="." method="_on_interactable_area_area_entered"]
 [connection signal="area_entered" from="InteractableArea" to="InteractableArea" method="_on_area_entered"]

@@ -26,8 +26,11 @@ project/assembly_name="GamblersJamGame"
 
 [global_group]
 
-cuttingBoard_Appliance=""
 rawFood=""
+meat=""
+cookedFood=""
+midCookFood=""
+stove_Appliance=""
 
 [input]
 

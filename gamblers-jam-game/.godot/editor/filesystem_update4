@@ -1,1 +1,13 @@
+res://assets/scenes/pickandthrow.gd
+res://assets/scenes/stove.gd
 res://gdScripts/playerRun.gd
+res://assets/scenes/stove.tscn
+res://assets/scenes/CharacterInFighingState.tscn
+res://stove_gui.tscn
+res://assets/scenes/stove_gui.tscn
+res://gdScripts/stove_gui.gd
+res://assets/scenes/level1.tscn
+res://gdScripts/pickandthrow.gd
+res://gdScripts/raw_meat.gd
+res://assets/scenes/rawMeat.tscn
+res://gdScripts/stove.gd

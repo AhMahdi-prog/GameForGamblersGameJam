@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://b0gdq74lveh64"]
 
 [ext_resource type="Texture2D" uid="uid://d2mu4vs2iqgcx" path="res://icon.svg" id="1_4k2kl"]
+[ext_resource type="Script" uid="uid://n6ls4ajfh1as" path="res://gdScripts/raw_meat.gd" id="1_ak844"]
 [ext_resource type="Texture2D" uid="uid://bs2ewatbti54k" path="res://assets/sprites/ePrompt.png" id="2_tfmfp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
 radius = 21.0
 
 [node name="RawMeat" type="Node2D" unique_id=1546290445 groups=["meat", "rawFood"]]
+script = ExtResource("1_ak844")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=342258427]
 scale = Vector2(0.2890625, 0.2890625)

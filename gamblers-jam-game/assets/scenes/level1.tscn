@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://p8wxnojuicvj" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_14qug"]
 [ext_resource type="PackedScene" uid="uid://b0gdq74lveh64" path="res://assets/scenes/rawMeat.tscn" id="2_4g7pb"]
+[ext_resource type="PackedScene" uid="uid://dv4b63c4r6cfg" path="res://assets/scenes/stove_gui.tscn" id="2_6khq1"]
 [ext_resource type="PackedScene" uid="uid://dstwnb5a3auyn" path="res://assets/scenes/stove.tscn" id="3_0ejtv"]
 
 [node name="Level1" type="Node2D" unique_id=2027065267]
@@ -14,6 +15,9 @@ z_index = -6
 position = Vector2(7, 3)
 zoom = Vector2(2, 2)
 
+[node name="StoveGUI" parent="Camera2D" unique_id=1825808060 instance=ExtResource("2_6khq1")]
+position = Vector2(-8, 224)
+
 [node name="Cucumber" parent="." unique_id=1546290445 instance=ExtResource("2_4g7pb")]
 position = Vector2(117, -83)
 
@@ -24,7 +28,7 @@ position = Vector2(179, -84)
 position = Vector2(239, -86)
 
 [node name="CuttingBoard" parent="." unique_id=311789046 instance=ExtResource("3_0ejtv")]
-position = Vector2(-113, -50)
+position = Vector2(-53, -63)
 
 [node name="CuttingBoard2" parent="." unique_id=2012724465 instance=ExtResource("3_0ejtv")]
 position = Vector2(-196, -63)

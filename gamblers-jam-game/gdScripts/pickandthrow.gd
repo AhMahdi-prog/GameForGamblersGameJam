@@ -81,11 +81,17 @@ func _process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	print("get touched lol")
-	if area.get_parent().is_in_group("cuttingBoard_Appliance"):
-
+	if area.get_parent().is_in_group("stove_Appliance"):
+		var gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
+		if(gui != null):
+			gui.is_active = true
+		
+		
 		appliance = area.get_parent()
 		appliance.get_node("Flashing").visible = true
 		print("entered stove")
+		
+
 		
 	if (area.get_parent().is_in_group("rawFood") or area.get_parent().is_in_group("cookedFood")) and !holdingItem:
 		print("cucumber area")
@@ -97,7 +103,10 @@ func _on_area_entered(area: Area2D) -> void:
 	pass # Replace with function body.
 
 func _on_area_exited(area: Area2D) -> void:
-	if area.get_parent().is_in_group("cuttingBoard_Appliance"):
+	if area.get_parent().is_in_group("stove_Appliance"):
+		var gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
+		if(gui != null):
+			gui.is_active = false
 		
 		if(appliance != null):
 			appliance.get_node("Flashing").visible = false

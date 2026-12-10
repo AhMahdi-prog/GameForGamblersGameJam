@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dv4b63c4r6cfg"]
+
+[ext_resource type="Texture2D" uid="uid://cfmg4iordrb41" path="res://assets/sprites/placeHolderStove.png" id="1_as0h2"]
+[ext_resource type="Script" uid="uid://ck1w83foddjid" path="res://gdScripts/stove_gui.gd" id="1_uemoq"]
+[ext_resource type="Texture2D" uid="uid://cvvvh6ph5ucvn" path="res://assets/sprites/placeHolderDial.png" id="2_76q6l"]
+
+[node name="StoveGUI" type="Node2D" unique_id=1825808060]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_uemoq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=904297995]
+modulate = Color(1, 1, 1, 0.633)
+z_index = 7
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_as0h2")
+
+[node name="Dial" type="Sprite2D" parent="." unique_id=809727732]
+modulate = Color(1, 1, 1, 0.94000006)
+z_index = 8
+position = Vector2(-5.45, 25.649998)
+scale = Vector2(0.5972561, 0.5959501)
+texture = ExtResource("2_76q6l")

@@ -9,10 +9,12 @@ var yOff = 58
 const FINISH_COOKING = preload("uid://5pndyqn1t7du")
 const STOVE_SFX_1 = preload("uid://bns6j4jv6v70f")
 const INCORRECT_THING = preload("uid://cxwv48kqcstti")
+var gui
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
 	pass # Replace with function body.
 
 
@@ -22,6 +24,8 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("applianceInteract"):
 			started = true
 			print("work!")
+			
+			
 			if(foodOnMe != null and foodOnMe.is_in_group("rawFood")):
 				startProcess()
 			else:
@@ -65,8 +69,9 @@ func startProcess():
 		await get_tree().process_frame
 		renderer.modulate = lerp(originalColor,finalColor,fractionDone)
 		foodOnMe.position = originalPos + Vector2(randf()*mag,randf()*mag)
-		print(str(Time.get_ticks_msec() / 1000.0 - sTime) + "/" + str(timer) + "seconds elapsed")
-	
+		foodOnMe.quality -= (gui.cookingLevel)/timer;
+		#print(str(Time.get_ticks_msec() / 1000.0 - sTime) + "/" + str(timer) + "seconds elapsed")
+		print("NEW FOOD QUALITY: " + str(foodOnMe.quality))
 	renderer.modulate = finalColor#done
 	foodOnMe.scale = Vector2(1.0, 1.0)
 	started = false
@@ -77,6 +82,11 @@ func startProcess():
 	foodOnMe.position = originalPos
 	while(Time.get_ticks_msec() / 1000.0 - sTime < timer+0.2):
 		foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
+		
+		
+
+		
+		
 		await get_tree().process_frame
 	changeType()
 	$AudioStreamPlayer2D.stream = FINISH_COOKING
