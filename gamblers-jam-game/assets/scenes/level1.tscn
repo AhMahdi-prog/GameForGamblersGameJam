@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://wfmbso8h34dt"]
 
-[ext_resource type="PackedScene" uid="uid://p8wxnojuicvj" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_14qug"]
-[ext_resource type="PackedScene" uid="uid://b0gdq74lveh64" path="res://assets/scenes/rawMeat.tscn" id="2_4g7pb"]
-[ext_resource type="PackedScene" uid="uid://dv4b63c4r6cfg" path="res://assets/scenes/stove_gui.tscn" id="2_6khq1"]
-[ext_resource type="PackedScene" uid="uid://dstwnb5a3auyn" path="res://assets/scenes/stove.tscn" id="3_0ejtv"]
+[ext_resource type="PackedScene" uid="uid://daudyyair0fws" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_14qug"]
+[ext_resource type="PackedScene" uid="uid://cmxs87q74d0i8" path="res://assets/scenes/rawMeat.tscn" id="2_4g7pb"]
+[ext_resource type="PackedScene" uid="uid://citi3hy0p2vkx" path="res://assets/scenes/stove_gui.tscn" id="2_6khq1"]
+[ext_resource type="PackedScene" uid="uid://c18g68gyl0bh1" path="res://assets/scenes/stove.tscn" id="3_0ejtv"]
 
 [node name="Level1" type="Node2D" unique_id=2027065267]
 
@@ -13,22 +13,24 @@ position = Vector2(1, -1)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=244013054]
 z_index = -6
 position = Vector2(7, 3)
-zoom = Vector2(2, 2)
 
 [node name="StoveGUI" parent="Camera2D" unique_id=1825808060 instance=ExtResource("2_6khq1")]
-position = Vector2(-7.000001, 224)
+position = Vector2(-8.999999, 240)
 
 [node name="Cucumber" parent="." unique_id=1546290445 instance=ExtResource("2_4g7pb")]
-position = Vector2(117, -83)
+position = Vector2(205, 75)
 
 [node name="Cucumber2" parent="." unique_id=224081543 instance=ExtResource("2_4g7pb")]
-position = Vector2(179, -84)
+position = Vector2(123, -92)
+
+[node name="Cucumber4" parent="." unique_id=1923221510 instance=ExtResource("2_4g7pb")]
+position = Vector2(161, -82)
 
 [node name="Cucumber3" parent="." unique_id=1510477045 instance=ExtResource("2_4g7pb")]
 position = Vector2(239, -86)
 
 [node name="CuttingBoard" parent="." unique_id=311789046 instance=ExtResource("3_0ejtv")]
-position = Vector2(-53, -63)
+position = Vector2(-62, -72)
 
 [node name="CuttingBoard2" parent="." unique_id=2012724465 instance=ExtResource("3_0ejtv")]
 position = Vector2(-196, -63)

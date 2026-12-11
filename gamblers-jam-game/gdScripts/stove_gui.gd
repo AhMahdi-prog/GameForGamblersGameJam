@@ -5,10 +5,10 @@ var onScreenOffset = -105
 var weight = 8
 var upper: Vector2
 var origin: Vector2
-var rotMult = 0.0002
+var rotMult = 0.00008
 var dial;
 var cookingLevel: float
-var resist: float = 17
+var resist: float = 20
 var rotLimit: float = 100.0
 var maxBound: float = 10.0
 var originRot: float = 0.0

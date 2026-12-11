@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dv4b63c4r6cfg"]
+[gd_scene format=3 uid="uid://citi3hy0p2vkx"]
 
 [ext_resource type="Texture2D" uid="uid://cfmg4iordrb41" path="res://assets/sprites/placeHolderStove.png" id="1_as0h2"]
 [ext_resource type="Script" uid="uid://ck1w83foddjid" path="res://gdScripts/stove_gui.gd" id="1_uemoq"]

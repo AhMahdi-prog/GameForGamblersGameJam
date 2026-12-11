@@ -10,6 +10,7 @@ const FINISH_COOKING = preload("uid://5pndyqn1t7du")
 const STOVE_SFX_1 = preload("uid://bns6j4jv6v70f")
 const INCORRECT_THING = preload("uid://cxwv48kqcstti")
 var gui
+var strength = 0.1
 
 
 # Called when the node enters the scene tree for the first time.
@@ -60,7 +61,7 @@ func startProcess():
 	var sTime = Time.get_ticks_msec() / 1000.0
 	var renderer = foodOnMe.get_node("Sprite2D")
 	var originalColor = renderer.modulate
-	var finalColor = Color(1, 0, 0, 1.0)
+	var finalColor = Color(0.488, 0.251, 0.0, 1.0)
 	var originalPos = foodOnMe.position
 	$AudioStreamPlayer2D.stream = STOVE_SFX_1
 	$AudioStreamPlayer2D.play()
@@ -69,7 +70,7 @@ func startProcess():
 		await get_tree().process_frame
 		renderer.modulate = lerp(originalColor,finalColor,fractionDone)
 		foodOnMe.position = originalPos + Vector2(randf()*mag,randf()*mag)
-		foodOnMe.quality -= (gui.cookingLevel)/timer;
+		foodOnMe.quality -= (gui.cookingLevel)/timer*strength;
 		#print(str(Time.get_ticks_msec() / 1000.0 - sTime) + "/" + str(timer) + "seconds elapsed")
 		print("NEW FOOD QUALITY: " + str(foodOnMe.quality))
 	renderer.modulate = finalColor#done

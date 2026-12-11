@@ -81,6 +81,11 @@ func _process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	print("get touched lol")
+	if(food_node != null):
+		food_node.get_node("Flashing").visible = false
+		food_node.get_node("Flashing2").visible = false
+	
+	
 	if area.get_parent().is_in_group("stove_Appliance"):
 		var gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
 		if(gui != null):
@@ -101,7 +106,11 @@ func _on_area_entered(area: Area2D) -> void:
 		
 		
 	pass # Replace with function body.
-
+func despawnUI():
+	if(appliance == null):
+		return
+	appliance.get_node("Flashing").visible = false
+	appliance.get_node("Flashing2").visible = false
 func _on_area_exited(area: Area2D) -> void:
 	if area.get_parent().is_in_group("stove_Appliance"):
 		var gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
@@ -109,7 +118,8 @@ func _on_area_exited(area: Area2D) -> void:
 			gui.is_active = false
 		
 		if(appliance != null):
-			appliance.get_node("Flashing").visible = false
+			
+			despawnUI.call_deferred();
 		appliance = null
 		print("exited stove")
 	if(holdingItem):
@@ -117,15 +127,27 @@ func _on_area_exited(area: Area2D) -> void:
 	forgetFood()
 	pass
 	
+func despawnFoodUI():
+	if(food_node == null):
+		print("died eraruyt")
+		return
+	food_node.get_node("Flashing2").visible = false
+	food_node.get_node("Flashing").visible = false
+	
+	food_node = null
+	food_highlight = null
+	simulatingThrow = false
+	holdingItem = false
 func forgetFood():
 	print("exited")
 	if(food_node == null):
 		return
 	if(food_highlight == null):
 		return
-	food_node.get_node("Flashing2").visible = false
+	
 	food_highlight.visible = false
-	food_node = null
-	food_highlight = null
-	simulatingThrow = false
-	holdingItem = false
+	food_node.get_node("Flashing2").visible = false
+	food_node.get_node("Flashing").visible = false
+	
+	despawnFoodUI.call_deferred();
+	
