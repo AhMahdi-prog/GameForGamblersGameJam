@@ -10,7 +10,7 @@ const FINISH_COOKING = preload("uid://5pndyqn1t7du")
 const STOVE_SFX_1 = preload("uid://bns6j4jv6v70f")
 const INCORRECT_THING = preload("uid://cxwv48kqcstti")
 var gui
-var strength = 0.1
+var strength = 0.14
 var originalPos: Vector2
 var sTime: int = 0
 var finalColor
@@ -137,14 +137,16 @@ func startProcess():
 		
 		
 		
-		timeSave += gui.cookingLevel/pDamp
+		timeSave += (gui.cookingLevel/pDamp)/timer
 		
 		renderer.modulate = lerp(originalColor,finalColor,fractionDone)
 		foodOnMe.position = originalPos + Vector2(randf()*mag,randf()*mag)
 		foodOnMe.quality -= (gui.cookingLevel)/timer*strength;
 		$AudioStreamPlayer2D.pitch_scale = 1 + (gui.cookingLevel/pDamp)
 		#print(str(Time.get_ticks_msec() / 1000.0 - sTime) + "/" + str(timer) + "seconds elapsed")
-		print("NEW FOOD QUALITY: " + str(foodOnMe.quality) + "TIME LEFT: " + str(timer-Time.get_ticks_msec() / 1000.0 - sTime + timeSave))
+		print("NEW FOOD QUALITY: " + str(foodOnMe.quality) + 
+			" TIME: " + str(Time.get_ticks_msec() / 1000.0 - sTime)
+			+" TIME SAVED: " + str(timeSave))
 		await get_tree().process_frame
 		
 		
@@ -169,17 +171,21 @@ func discharge(renderer, originalPos, sTime, finalColor, success):
 		$AudioStreamPlayer2D.stream = FINISH_COOKING
 		$AudioStreamPlayer2D.play()
 	else:
+		print("Decommosion correctly")
+		resetCookStatus()
 		var fasterCook = 0
+		$AudioStreamPlayer2D.stream = INCORRECT_THING
+		
+		$AudioStreamPlayer2D.play()
 		while((Time.get_ticks_msec() / 1000.0-fasterCook) - sTime < timer+0.2):
 			await get_tree().process_frame
 			if(foodOnMe == null):
 				continue
 			foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
-		resetCookStatus()
-		$AudioStreamPlayer2D.stream = INCORRECT_THING
-		is_active = false
-		$AudioStreamPlayer2D.play()
 		
+
+		
+
 		
 
 
@@ -190,8 +196,10 @@ func discharge(renderer, originalPos, sTime, finalColor, success):
 	while(Time.get_ticks_msec() / 1000.0 - sTime < timer+0.2):
 		await get_tree().process_frame
 		if(foodOnMe == null):
+			is_active = false
 			continue
 		foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
+		#print("BRO")
 		
 		
 
@@ -201,6 +209,7 @@ func discharge(renderer, originalPos, sTime, finalColor, success):
 
 	foodOnMe = null
 	started = false
+	
 	
 	
 	
