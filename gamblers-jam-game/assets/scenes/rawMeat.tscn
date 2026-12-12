@@ -225,4 +225,4 @@ texture = ExtResource("2_tfmfp")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1276109842]
 sprite_frames = SubResource("SpriteFrames_3mldf")
-animation = &"still"
+animation = &"rotate"

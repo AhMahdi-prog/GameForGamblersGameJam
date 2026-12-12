@@ -27,10 +27,11 @@ func _process(delta: float) -> void:
 	
 
 	if(simulatingThrow and appliance != null):
-		if(appliance.is_active == true or appliance.foodOnMe):
+		if(appliance.is_active == true or appliance.foodOnMe and appliance.foodOnMe.isOnAppliance):
 			print("appliance is already full")
 			holdingItem = true
 			simulatingThrow = false
+			#appliance.foodOnMe = null
 			
 		else:
 			print("should be thrown onto appliance")
@@ -99,7 +100,13 @@ func _on_area_entered(area: Area2D) -> void:
 
 		
 	if (area.get_parent().is_in_group("rawFood") or area.get_parent().is_in_group("cookedFood")) and !holdingItem:
-		print("cucumber area")
+		print("raw area")
+		food_node = area.get_parent()
+		food_highlight = food_node.get_node("Flashing")
+		food_node.get_node("Flashing2").visible = true
+		
+	if (area.get_parent().is_in_group("uncutFood") or area.get_parent().is_in_group("cutFood")) and !holdingItem:
+		print("uncut area")
 		food_node = area.get_parent()
 		food_highlight = food_node.get_node("Flashing")
 		food_node.get_node("Flashing2").visible = true
@@ -116,7 +123,7 @@ func _on_area_exited(area: Area2D) -> void:
 		var gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
 		if(gui != null):
 			gui.is_active = false
-		
+			
 		if(appliance != null):
 			
 			despawnUI.call_deferred();

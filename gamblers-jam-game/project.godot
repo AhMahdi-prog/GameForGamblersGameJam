@@ -33,6 +33,11 @@ meat=""
 cookedFood=""
 midCookFood=""
 stove_Appliance=""
+midCutFood=""
+bread=""
+uncutFood=""
+cutFood=""
+cuttingboard_Appliance=""
 
 [input]
 

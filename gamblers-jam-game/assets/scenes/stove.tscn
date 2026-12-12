@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dstwnb5a3auyn"]
 
 [ext_resource type="Texture2D" uid="uid://bjprn3s62diqa" path="res://assets/sprites/stove.png" id="1_5yxr4"]
-[ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://gdScripts/stove.gd" id="1_neh28"]
+[ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://gdScripts/appliance.gd" id="1_neh28"]
 [ext_resource type="Texture2D" uid="uid://0nm6i30r00pu" path="res://assets/sprites/qPrompt.png" id="2_5yxr4"]
 [ext_resource type="AudioStream" uid="uid://5pndyqn1t7du" path="res://assets/music/finishCooking.wav" id="4_mhurc"]
 
@@ -13,6 +13,7 @@ radius = 32.06244
 
 [node name="Stove" type="Node2D" unique_id=311789046 groups=["stove_Appliance"]]
 script = ExtResource("1_neh28")
+applianceIndex = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=659895709]
 scale = Vector2(0.2890625, 0.2890625)
@@ -36,7 +37,7 @@ stream = ExtResource("4_mhurc")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=39094410]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1109788572]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1109788572 groups=["cuttingboard_Appliance", "stove_Appliance"]]
 shape = SubResource("CircleShape2D_n7bx4")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

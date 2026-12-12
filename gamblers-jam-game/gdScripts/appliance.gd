@@ -13,6 +13,9 @@ var gui
 var strength = 0.1
 
 
+@export var applianceIndex: int = 1; #0 is stove, 1 is cutting board, we probably will add more
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
@@ -26,42 +29,76 @@ func _process(delta: float) -> void:
 			started = true
 			print("work!")
 			
+			var requirement = false
+			if(applianceIndex == 0):
+				requirement = foodOnMe.is_in_group("rawFood");
+			elif(applianceIndex == 1):
+				requirement = foodOnMe.is_in_group("uncutFood");
 			
-			if(foodOnMe != null and foodOnMe.is_in_group("rawFood")):
+			if(foodOnMe != null and requirement):
 				startProcess()
 			else:
+				
+					
 				print("already cooked")
+				
 				$AudioStreamPlayer2D.stream = INCORRECT_THING
 				$AudioStreamPlayer2D.play()
 				
 				foodOnMe.scale = Vector2(1.0, 1.0)
 				started = false
 				is_active = false
+				
+				var sTime = Time.get_ticks_msec() / 1000.0
+				while(Time.get_ticks_msec() / 1000.0 - sTime < 2):
+					await get_tree().process_frame
+					foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
 	
-			
 
-				foodOnMe = null
+				
 						
 
 	pass
 	
 func changeType(): #incrememnts processing by 1? idk this is questionable
 	print(foodOnMe.get_groups())
+	if(applianceIndex == 0):
+		stoveChange()
+	elif(applianceIndex == 1):
+		boardChange()
+	print(foodOnMe.get_groups())
+
+func stoveChange():
 	if(foodOnMe.is_in_group("rawFood")):
 		foodOnMe.remove_from_group("rawFood")
 		foodOnMe.add_to_group("midCookFood")
 	elif(foodOnMe.is_in_group("midCookFood")):
 		foodOnMe.remove_from_group("midCookFood")
 		foodOnMe.add_to_group("cookedFood")
-	
-	print(foodOnMe.get_groups())
-
+		
+func boardChange():
+	if(foodOnMe.is_in_group("uncutFood")):
+		foodOnMe.remove_from_group("uncutFood")
+		foodOnMe.add_to_group("midCutFood")
+	elif(foodOnMe.is_in_group("midCutFood")):
+		foodOnMe.remove_from_group("midCutFood")
+		foodOnMe.add_to_group("cutFood")
+		
 func startProcess():
 	changeType()
 	var sTime = Time.get_ticks_msec() / 1000.0
 	var renderer = foodOnMe.get_node("Sprite2D")
 	var originalColor = renderer.modulate
-	var finalColor = Color(0.488, 0.251, 0.0, 1.0)
+	
+	var finalColor
+	if(applianceIndex == 0):
+		finalColor = Color(0.488, 0.251, 0.0, 1.0)
+	elif(applianceIndex == 1):
+		finalColor = Color(0.518, 0.469, 0.806, 1.0)
+	else:
+		finalColor = Color(0.0, 0.0, 0.0, 1.0)
+	
+	
 	var originalPos = foodOnMe.position
 	$AudioStreamPlayer2D.stream = STOVE_SFX_1
 	$AudioStreamPlayer2D.play()
@@ -93,5 +130,6 @@ func startProcess():
 	$AudioStreamPlayer2D.stream = FINISH_COOKING
 	$AudioStreamPlayer2D.play()
 	foodOnMe = null
+	
 	
 	
