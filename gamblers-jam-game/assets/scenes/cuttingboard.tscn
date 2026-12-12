@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c7pr077uj02h3"]
+
+[ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://gdScripts/appliance.gd" id="1_ndi3c"]
+[ext_resource type="Texture2D" uid="uid://t0dpbpyuwq3y" path="res://assets/sprites/pfpHead.png" id="2_ndi3c"]
+[ext_resource type="Texture2D" uid="uid://0nm6i30r00pu" path="res://assets/sprites/qPrompt.png" id="3_lwk8p"]
+[ext_resource type="AudioStream" uid="uid://5pndyqn1t7du" path="res://assets/music/finishCooking.wav" id="4_uccyc"]
+[ext_resource type="Texture2D" uid="uid://d2g6psl74umrr" path="res://assets/sprites/cuttingBoardRadius.png" id="5_xha4t"]
+[ext_resource type="Script" uid="uid://bgwynb4el6rj7" path="res://gdScripts/showAndHide.gd" id="6_lwk8p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kuqih"]
+size = Vector2(179, 91)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n7bx4"]
+radius = 36.345562
+
+[node name="CuttingBoard" type="Node2D" unique_id=311789046 groups=["stove_Appliance"]]
+script = ExtResource("1_ndi3c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=659895709]
+scale = Vector2(0.2890625, 0.2890625)
+texture = ExtResource("2_ndi3c")
+
+[node name="Flashing" type="Sprite2D" parent="." unique_id=1713296053]
+visible = false
+visibility_layer = 3
+position = Vector2(19.935116, -18.781494)
+scale = Vector2(0.06615131, 0.065546125)
+texture = ExtResource("3_lwk8p")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1472469464]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1890379587]
+position = Vector2(2.5, 28.5)
+shape = SubResource("RectangleShape2D_kuqih")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1247802930]
+stream = ExtResource("4_uccyc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=39094410]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1109788572 groups=["cuttingboard_Appliance", "stove_Appliance"]]
+shape = SubResource("CircleShape2D_n7bx4")
+
+[node name="Radius" type="Sprite2D" parent="." unique_id=842250112]
+modulate = Color(1, 1, 1, 0.037)
+z_index = -5
+position = Vector2(1, 34)
+scale = Vector2(0.2890625, 0.2890625)
+texture = ExtResource("5_xha4t")
+script = ExtResource("6_lwk8p")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

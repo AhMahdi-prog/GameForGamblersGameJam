@@ -1,15 +1,93 @@
-[gd_scene format=3 uid="uid://dduvwk1g3rkpu"]
+[gd_scene format=3 uid="uid://b4qu17iqxjnik"]
+
+[ext_resource type="Script" uid="uid://c47ksn6njmae0" path="res://gdScripts/enemy.gd" id="1_oc56e"]
+[ext_resource type="Texture2D" uid="uid://cvxc5qq0vruot" path="res://assets/sprites/image.png" id="2_jl2qm"]
+[ext_resource type="Script" uid="uid://bwr6trrk6kkkw" path="res://gdScripts/healthBar.gd" id="2_tu7n1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6d2h"]
+size = Vector2(10, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7a5x"]
+atlas = ExtResource("2_jl2qm")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sshw"]
+atlas = ExtResource("2_jl2qm")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noquj"]
+atlas = ExtResource("2_jl2qm")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2k2tk"]
+atlas = ExtResource("2_jl2qm")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyr5l"]
+atlas = ExtResource("2_jl2qm")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0jmyi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7a5x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3sshw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noquj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2k2tk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyr5l")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1634361938]
+script = ExtResource("1_oc56e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2136750934]
+position = Vector2(5, 0)
 shape = SubResource("RectangleShape2D_g6d2h")
 
-[node name="ColorRect" type="ColorRect" parent="CollisionShape2D" unique_id=1981903434]
-offset_left = -16.0
-offset_top = -24.0
-offset_right = 24.0
-offset_bottom = 16.0
-color = Color(1.92523e-07, 0.7064001, 0.7064003, 1)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=1297738703 groups=["zombies"]]
+sprite_frames = SubResource("SpriteFrames_0jmyi")
+autoplay = "default"
+frame_progress = 0.7863828
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1395484576]
+position = Vector2(-16, -24)
+
+[node name="healthBar" type="Node2D" parent="CollisionShape2D/Sprite2D" unique_id=1944529674]
+
+[node name="RedBar" type="ColorRect" parent="CollisionShape2D/Sprite2D/healthBar" unique_id=2018727633]
+offset_top = -48.0
+offset_right = 40.0
+offset_bottom = -8.0
+color = Color(0.628596, 0.058711044, 0.10261782, 1)
+script = ExtResource("2_tu7n1")
+metadata/_edit_use_anchors_ = true
+
+[node name="GreenBar" type="ColorRect" parent="CollisionShape2D/Sprite2D/healthBar/RedBar" unique_id=969616130]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0.479658, 0.1642816, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="T12324" type="Timer" parent="CollisionShape2D/Sprite2D/healthBar/RedBar" unique_id=866177328]
+unique_name_in_owner = true
+
+[node name="Timer" type="Timer" parent="." unique_id=1522251444]
+unique_name_in_owner = true
+
+[connection signal="timeout" from="CollisionShape2D/Sprite2D/healthBar/RedBar/T12324" to="." method="_on_t_12324_timeout"]
+[connection signal="timeout" from="CollisionShape2D/Sprite2D/healthBar/RedBar/T12324" to="CollisionShape2D/Sprite2D/healthBar/RedBar" method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
