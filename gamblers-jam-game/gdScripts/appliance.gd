@@ -2,7 +2,7 @@ extends Node2D
 var is_active: bool = false
 var started: bool = false
 var foodOnMe
-var timer = 6
+var timer = 12
 var mag  = 4
 var dingTime = 0.2
 var yOff = 58
@@ -11,6 +11,10 @@ const STOVE_SFX_1 = preload("uid://bns6j4jv6v70f")
 const INCORRECT_THING = preload("uid://cxwv48kqcstti")
 var gui
 var strength = 0.1
+var originalPos: Vector2
+var sTime: int = 0
+var finalColor
+var pDamp = 16
 
 
 @export var applianceIndex: int = 1; #0 is stove, 1 is cutting board, we probably will add more
@@ -18,7 +22,8 @@ var strength = 0.1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
+	originalPos = position
+	gui = get_tree().current_scene.get_node("Player").get_node("Camera2D").get_node("StoveGUI")
 	pass # Replace with function body.
 
 
@@ -49,7 +54,7 @@ func _process(delta: float) -> void:
 				started = false
 				is_active = false
 				
-				var sTime = Time.get_ticks_msec() / 1000.0
+				sTime  = Time.get_ticks_msec() / 1000.0
 				while(Time.get_ticks_msec() / 1000.0 - sTime < 2):
 					await get_tree().process_frame
 					foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
@@ -61,7 +66,6 @@ func _process(delta: float) -> void:
 	pass
 	
 func changeType(): #incrememnts processing by 1? idk this is questionable
-	print(foodOnMe.get_groups())
 	if(applianceIndex == 0):
 		stoveChange()
 	elif(applianceIndex == 1):
@@ -76,6 +80,8 @@ func stoveChange():
 		foodOnMe.remove_from_group("midCookFood")
 		foodOnMe.add_to_group("cookedFood")
 		
+	print(foodOnMe.get_groups())
+		
 func boardChange():
 	if(foodOnMe.is_in_group("uncutFood")):
 		foodOnMe.remove_from_group("uncutFood")
@@ -84,13 +90,27 @@ func boardChange():
 		foodOnMe.remove_from_group("midCutFood")
 		foodOnMe.add_to_group("cutFood")
 		
+	print(foodOnMe.get_groups())
+		
+func resetCookStatus():
+	print("UPON RESETTING! " + str(foodOnMe.get_groups()))
+	if(applianceIndex == 0):
+		foodOnMe.remove_from_group("midCookFood")
+		foodOnMe.add_to_group("rawFood")
+	if(applianceIndex == 1):
+		foodOnMe.remove_from_group("midCutFood")
+		foodOnMe.add_to_group("uncutFood")
+		
+	print(foodOnMe.get_groups())
+				
+		
 func startProcess():
 	changeType()
 	var sTime = Time.get_ticks_msec() / 1000.0
 	var renderer = foodOnMe.get_node("Sprite2D")
 	var originalColor = renderer.modulate
 	
-	var finalColor
+
 	if(applianceIndex == 0):
 		finalColor = Color(0.488, 0.251, 0.0, 1.0)
 	elif(applianceIndex == 1):
@@ -99,37 +119,91 @@ func startProcess():
 		finalColor = Color(0.0, 0.0, 0.0, 1.0)
 	
 	
-	var originalPos = foodOnMe.position
+	originalPos  = foodOnMe.position
 	$AudioStreamPlayer2D.stream = STOVE_SFX_1
 	$AudioStreamPlayer2D.play()
-	while(Time.get_ticks_msec() / 1000.0 - sTime < timer):
+	var timeSave = 0
+	while(Time.get_ticks_msec() / 1000.0 - sTime + timeSave < timer 
+		&& is_active):
+		
+		if(foodOnMe == null):
+			await get_tree().process_frame
+			resetCookStatus()
+			is_active = false
+			return
+			
+		
 		var fractionDone = (Time.get_ticks_msec() / 1000.0 - sTime)/timer
-		await get_tree().process_frame
+		
+		
+		
+		timeSave += gui.cookingLevel/pDamp
+		
 		renderer.modulate = lerp(originalColor,finalColor,fractionDone)
 		foodOnMe.position = originalPos + Vector2(randf()*mag,randf()*mag)
 		foodOnMe.quality -= (gui.cookingLevel)/timer*strength;
+		$AudioStreamPlayer2D.pitch_scale = 1 + (gui.cookingLevel/pDamp)
 		#print(str(Time.get_ticks_msec() / 1000.0 - sTime) + "/" + str(timer) + "seconds elapsed")
-		print("NEW FOOD QUALITY: " + str(foodOnMe.quality))
-	renderer.modulate = finalColor#done
-	foodOnMe.scale = Vector2(1.0, 1.0)
-	started = false
+		print("NEW FOOD QUALITY: " + str(foodOnMe.quality) + "TIME LEFT: " + str(timer-Time.get_ticks_msec() / 1000.0 - sTime + timeSave))
+		await get_tree().process_frame
+		
+		
+		
+
+	
+	if(!is_active):
+		return
+	
+	discharge(renderer, originalPos, sTime, finalColor, true)
+	
+	
+	
+func discharge(renderer, originalPos, sTime, finalColor, success):
+	$AudioStreamPlayer2D.pitch_scale = 1
+	
 	is_active = false
+	print(success)
+	if(success):
+		changeType()
+		renderer.modulate = finalColor#done
+		$AudioStreamPlayer2D.stream = FINISH_COOKING
+		$AudioStreamPlayer2D.play()
+	else:
+		var fasterCook = 0
+		while((Time.get_ticks_msec() / 1000.0-fasterCook) - sTime < timer+0.2):
+			await get_tree().process_frame
+			if(foodOnMe == null):
+				continue
+			foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
+		resetCookStatus()
+		$AudioStreamPlayer2D.stream = INCORRECT_THING
+		is_active = false
+		$AudioStreamPlayer2D.play()
+		
+		
+
+
 	
 	
 	$AudioStreamPlayer2D.play()
 	foodOnMe.position = originalPos
 	while(Time.get_ticks_msec() / 1000.0 - sTime < timer+0.2):
+		await get_tree().process_frame
+		if(foodOnMe == null):
+			continue
 		foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
 		
 		
 
+	
 		
 		
-		await get_tree().process_frame
-	changeType()
-	$AudioStreamPlayer2D.stream = FINISH_COOKING
-	$AudioStreamPlayer2D.play()
+
 	foodOnMe = null
+	started = false
+	
+	
+	
 	
 	
 	

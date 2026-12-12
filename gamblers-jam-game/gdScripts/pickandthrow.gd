@@ -5,7 +5,7 @@ var food_highlight
 var frame: bool = false
 var target_pos = Vector2(0.0, 0.0)
 var xBeforeThrow = 0
-var height = -35
+var height = -70
 var holdingItem = false
 var simulatingThrow = false
 var rate = 14
@@ -35,12 +35,14 @@ func _process(delta: float) -> void:
 			
 		else:
 			print("should be thrown onto appliance")
-			food_node.position = appliance.position + Vector2(0,height)
+			food_node.position = appliance.position + Vector2(0,height/2)
 			
 			holdingItem = false
 			simulatingThrow = false
 			appliance.is_active = true
 			appliance.foodOnMe = food_node
+			if(food_node == null):
+				print(":didiskull:")
 			forgetFood()
 			
 		
@@ -88,7 +90,7 @@ func _on_area_entered(area: Area2D) -> void:
 	
 	
 	if area.get_parent().is_in_group("stove_Appliance"):
-		var gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
+		var gui = get_tree().current_scene.get_node("Player").get_node("Camera2D").get_node("StoveGUI")
 		if(gui != null):
 			gui.is_active = true
 		
@@ -120,15 +122,26 @@ func despawnUI():
 	appliance.get_node("Flashing2").visible = false
 func _on_area_exited(area: Area2D) -> void:
 	if area.get_parent().is_in_group("stove_Appliance"):
-		var gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
+		var gui = get_tree().current_scene.get_node("Player").get_node("Camera2D").get_node("StoveGUI")
 		if(gui != null):
 			gui.is_active = false
 			
 		if(appliance != null):
 			
 			despawnUI.call_deferred();
+			if(appliance.applianceIndex == 1 && appliance.is_active):
+				print("HEY YOU")
+				appliance.discharge(
+					appliance.get_node("Sprite2D"), 
+					appliance.originalPos, 
+					appliance.sTime, 
+					appliance.finalColor,
+					false) #stop cutting if out of range
+			
 		appliance = null
 		print("exited stove")
+		
+		
 	if(holdingItem):
 		return
 	forgetFood()

@@ -9,16 +9,6 @@
 
 [node name="Level1" type="Node2D" unique_id=2027065267]
 
-[node name="CharacterBody2D" parent="." unique_id=278356855 instance=ExtResource("1_14qug")]
-position = Vector2(1, -1)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=244013054]
-z_index = -6
-position = Vector2(7, 3)
-
-[node name="StoveGUI" parent="Camera2D" unique_id=1825808060 instance=ExtResource("2_6khq1")]
-position = Vector2(-8.999999, 240)
-
 [node name="RawMeat" parent="." unique_id=1546290445 instance=ExtResource("2_4g7pb")]
 position = Vector2(98, -83)
 
@@ -28,8 +18,26 @@ position = Vector2(213, -47)
 [node name="RawBread" parent="." unique_id=2050620567 instance=ExtResource("4_6khq1")]
 position = Vector2(-190, -72)
 
+[node name="RawBread2" parent="." unique_id=1211170294 instance=ExtResource("4_6khq1")]
+position = Vector2(-117, -103)
+
+[node name="RawBread3" parent="." unique_id=1489256118 instance=ExtResource("4_6khq1")]
+position = Vector2(-26, -143)
+
 [node name="Stove" parent="." unique_id=311789046 instance=ExtResource("3_0ejtv")]
 position = Vector2(-132, 45)
 
 [node name="CuttingBoard" parent="." unique_id=1993204322 instance=ExtResource("6_xoos5")]
 position = Vector2(132, 114)
+
+[node name="Player" parent="." unique_id=278356855 instance=ExtResource("1_14qug")]
+position = Vector2(1, -1)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=244013054]
+z_index = -6
+position = Vector2(6, 4)
+position_smoothing_enabled = true
+position_smoothing_speed = 20.0
+
+[node name="StoveGUI" parent="Player/Camera2D" unique_id=1825808060 instance=ExtResource("2_6khq1")]
+position = Vector2(-9.000001, 284)

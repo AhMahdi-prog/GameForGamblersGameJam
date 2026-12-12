@@ -1,7 +1,7 @@
 extends Node2D
 
 var is_active: bool = false
-var onScreenOffset = -105
+var onScreenOffset = -138
 var weight = 8
 var upper: Vector2
 var origin: Vector2
@@ -35,7 +35,8 @@ func _process(delta: float) -> void:
 	
 func evalRot():
 	cookingLevel = roundi(rad_to_deg((dial.get_rotation()-deg_to_rad(originRot))/4))*0.2
-	
+	if(cookingLevel < 0):
+		cookingLevel = 0
 	#print("current cooking level: " + str(cookingLevel))
 
 func boundDialRotation():
