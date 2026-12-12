@@ -1,69 +1,88 @@
-
-
 extends CharacterBody2D
 
+@export var walk_speed: float = 160.0
+@export var sprint_speed: float = 300.0
+@export var accel: float = 12.0
 
-var speedLimit : float = 0.0
-var speed : float = 0.0
-var speedIncrement := 20.0
-@onready var RedBar: ColorRect = $CollisionShape2D/Sprite2D/healthBar/RedBar
-@onready var timer1: Timer = $Timer
-@onready var cooldownTimer: Timer = $Cooldown
-var cooldown: bool =  true;
-# Called when the node enters the scene tree for the first time.
+@onready var raycast: RayCast2D = $RayCast2D
+@export var interact_distance: float = 40.0
+
+var speed_limit: float = 0.0
+var current_velocity: Vector2 = Vector2.ZERO
+var can_sprint: bool = true
+
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var red_bar: ColorRect = $CollisionShape2D/Sprite2D/healthBar/RedBar
+@onready var sprint_timer: Timer = $Timer
+@onready var cooldown_timer: Timer = $Cooldown
+
+var otherStuff := UniversalThings.new()
+
 func _ready() -> void:
-	
 	motion_mode = MOTION_MODE_FLOATING
-	timer1.wait_time = 5.0
-	timer1.one_shot = true
-	cooldownTimer.wait_time = 5.0
-	cooldownTimer.one_shot = false
+	
+	sprint_timer.wait_time = 5.0
+	sprint_timer.one_shot = true
+	
+	cooldown_timer.wait_time = 5.0
+	cooldown_timer.one_shot = true
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	var direction: Vector2 = Input.get_vector("goLeft", "goRight", "goUp", "goDown")
 	
 	
-	speedLimit = 200.0
-	if Input.is_action_pressed("shift") and cooldown:
-		speedLimit = 400.0
-	if Input.is_action_just_pressed("shift") and cooldown:
-		timer1.start()
-		print("timer1 Started")
-		
+	speed_limit = walk_speed
+	if Input.is_action_pressed("shift") and can_sprint and direction != Vector2.ZERO:
+		speed_limit = sprint_speed
+		if sprint_timer.is_stopped():
+			sprint_timer.start()
+	
 	
 	if direction == Vector2.ZERO:
-		speedLimit = 0.0
-	if speedLimit > speed:
-		speed += speedIncrement
-	if speedLimit < speed:
-		speed -= speedIncrement
+		speed_limit = 0.0
+		animated_sprite_2d.stop()
+		animated_sprite_2d.frame = 0
+	else:
+		# Point the RayCast2D in the player's current direction
+		raycast.target_position = direction.normalized() * interact_distance
+	
+		if abs(direction.y) > abs(direction.x):
+			if direction.y > 0:
+				animated_sprite_2d.play("frontWalk")
+			else:
+				animated_sprite_2d.play("backWalk")
+		else:
+			animated_sprite_2d.flip_h = direction.x < 0
+			animated_sprite_2d.play("sideWalk")
+	
+	
+	
+	var target_velocity: Vector2 = direction * speed_limit
+	current_velocity = current_velocity.lerp(target_velocity, accel * delta)
+	velocity = current_velocity
+	
+	move_and_slide()
+	
+	
 	for i in get_slide_collision_count():
 		var collision := get_slide_collision(i)
 		var collider := collision.get_collider()
 		
 		if collider and (collider.is_in_group("obstacles") or collider.is_in_group("zombies")):
-				if is_instance_valid(RedBar):
-					RedBar.decreaseHealthBar()
-				if RedBar.checkHealth():
-					position.x = 0
-					position.y = 0
-					RedBar.setHealth()
-	
-	
-	velocity = direction * speed 
-	
-	move_and_slide()
-# Work for Ahmad -> make a UI/leveling System, healthBar
+			if is_instance_valid(red_bar):
+				red_bar.decreaseHealthBar()
+				if red_bar.checkHealth():
+					global_position = Vector2.ZERO
+					red_bar.setHealth()
 
 
 func _on_timer_timeout() -> void:
-	speedLimit = 200;
-	cooldown = false
-	cooldownTimer.start()
-	print("Cooldown started")
+	can_sprint = false
+	cooldown_timer.start()
 
 
 func _on_cooldown_timeout() -> void:
-	cooldown = !cooldown
+	can_sprint = true
+func hitFromGuy():
+	return otherStuff.damage(raycast)

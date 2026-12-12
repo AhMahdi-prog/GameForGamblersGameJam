@@ -50,14 +50,14 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1634361938]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1634361938 groups=["zombies"]]
 script = ExtResource("1_oc56e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2136750934]
 position = Vector2(5, 0)
 shape = SubResource("RectangleShape2D_g6d2h")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=1297738703 groups=["zombies"]]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=1297738703]
 sprite_frames = SubResource("SpriteFrames_0jmyi")
 autoplay = "default"
 frame_progress = 0.7863828

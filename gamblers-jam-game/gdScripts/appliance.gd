@@ -18,7 +18,7 @@ var strength = 0.1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	gui = get_tree().current_scene.get_node("Camera2D").get_node("StoveGUI")
+	gui = get_tree().current_scene.get_node("CharacterBody2D").get_node("Camera2D").get_node("StoveGUI")
 	pass # Replace with function body.
 
 

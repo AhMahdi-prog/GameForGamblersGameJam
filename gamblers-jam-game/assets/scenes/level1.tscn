@@ -1,22 +1,33 @@
 [gd_scene format=3 uid="uid://wfmbso8h34dt"]
 
-[ext_resource type="PackedScene" uid="uid://daudyyair0fws" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_14qug"]
+[ext_resource type="PackedScene" uid="uid://p8wxnojuicvj" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_14qug"]
+[ext_resource type="PackedScene" uid="uid://dlup0lfh1r2ab" path="res://assets/scenes/test_lvl.tscn" id="1_f0uwh"]
+[ext_resource type="Script" uid="uid://nh81v1q478oj" path="res://gdScripts/ConnectPlayerToEnemy.gd" id="1_kbvyv"]
 [ext_resource type="PackedScene" uid="uid://cmxs87q74d0i8" path="res://assets/scenes/rawMeat.tscn" id="2_4g7pb"]
 [ext_resource type="PackedScene" uid="uid://citi3hy0p2vkx" path="res://assets/scenes/stove_gui.tscn" id="2_6khq1"]
+[ext_resource type="PackedScene" uid="uid://bfjnhuvciuthu" path="res://assets/scenes/generic_obstacle.tscn" id="2_kbvyv"]
 [ext_resource type="PackedScene" uid="uid://dstwnb5a3auyn" path="res://assets/scenes/stove.tscn" id="3_0ejtv"]
 [ext_resource type="PackedScene" uid="uid://disb7b7t4fhlk" path="res://assets/scenes/bread_uncut.tscn" id="4_6khq1"]
 [ext_resource type="PackedScene" uid="uid://c7pr077uj02h3" path="res://assets/scenes/cuttingboard.tscn" id="6_xoos5"]
+[ext_resource type="PackedScene" uid="uid://b4qu17iqxjnik" path="res://assets/scenes/EnemyTest.tscn" id="7_lyog1"]
 
 [node name="Level1" type="Node2D" unique_id=2027065267]
+script = ExtResource("1_kbvyv")
+
+[node name="TestLvl" parent="." unique_id=77058406 instance=ExtResource("1_f0uwh")]
+position = Vector2(998, -97)
+
+[node name="GenericObstacle" parent="TestLvl" unique_id=1993644500 groups=["obstacles"] instance=ExtResource("2_kbvyv")]
+position = Vector2(214, 140)
 
 [node name="CharacterBody2D" parent="." unique_id=278356855 instance=ExtResource("1_14qug")]
 position = Vector2(1, -1)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=244013054]
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=244013054]
 z_index = -6
-position = Vector2(7, 3)
+position = Vector2(6, 4)
 
-[node name="StoveGUI" parent="Camera2D" unique_id=1825808060 instance=ExtResource("2_6khq1")]
+[node name="StoveGUI" parent="CharacterBody2D/Camera2D" unique_id=1825808060 instance=ExtResource("2_6khq1")]
 position = Vector2(-8.999999, 240)
 
 [node name="RawMeat" parent="." unique_id=1546290445 instance=ExtResource("2_4g7pb")]
@@ -33,3 +44,12 @@ position = Vector2(-132, 45)
 
 [node name="CuttingBoard" parent="." unique_id=1993204322 instance=ExtResource("6_xoos5")]
 position = Vector2(132, 114)
+
+[node name="Enemy1" parent="." unique_id=1634361938 instance=ExtResource("7_lyog1")]
+position = Vector2(1287, 84)
+
+[node name="Enemy2" parent="." unique_id=724366940 instance=ExtResource("7_lyog1")]
+position = Vector2(1100, 77)
+
+[node name="Enemy3" parent="." unique_id=333247773 instance=ExtResource("7_lyog1")]
+position = Vector2(1159, 13)

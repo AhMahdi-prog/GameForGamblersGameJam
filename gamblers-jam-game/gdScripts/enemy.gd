@@ -32,3 +32,5 @@ func changeHasTarget(has_target: bool) -> void:
 	#I can punch enemies so like I can just use the pre
 	#existing zombie group I think
 	pass
+func takeDamage():
+	redBar.decreaseHealthBar()

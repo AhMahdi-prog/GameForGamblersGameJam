@@ -1,4 +1,4 @@
-extends Area2D
+class_name pickandthrow extends Area2D
 
 var food_node
 var food_highlight
