@@ -22,15 +22,19 @@ var pDamp = 16
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	originalPos = position
 	gui = get_tree().current_scene.get_node("Player").get_node("Camera2D").get_node("StoveGUI")
-	pass # Replace with function body.
+	
+
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if(is_active and !started):
 		if Input.is_action_just_pressed("applianceInteract"):
+			get_node("HealthBar").setHealthBar(0)
 			started = true
 			print("work!")
 			
@@ -123,6 +127,8 @@ func startProcess():
 	$AudioStreamPlayer2D.stream = STOVE_SFX_1
 	$AudioStreamPlayer2D.play()
 	var timeSave = 0
+	var bar = get_node("HealthBar")
+	var gBar = bar.get_node("GreenBar")
 	while(Time.get_ticks_msec() / 1000.0 - sTime + timeSave < timer 
 		&& is_active):
 		
@@ -133,7 +139,11 @@ func startProcess():
 			return
 			
 		
-		var fractionDone = (Time.get_ticks_msec() / 1000.0 - sTime)/timer
+		var fractionDone = (Time.get_ticks_msec() / 1000.0 - sTime + timeSave)/timer
+		
+		bar.setHealthBar(fractionDone)
+		gBar.color = lerp(Color.GREEN,Color.RED,fractionDone)
+
 		
 		
 		
@@ -143,6 +153,7 @@ func startProcess():
 		foodOnMe.position = originalPos + Vector2(randf()*mag,randf()*mag)
 		foodOnMe.quality -= (gui.cookingLevel)/timer*strength;
 		$AudioStreamPlayer2D.pitch_scale = 1 + (gui.cookingLevel/pDamp)
+		
 		#print(str(Time.get_ticks_msec() / 1000.0 - sTime) + "/" + str(timer) + "seconds elapsed")
 		print("NEW FOOD QUALITY: " + str(foodOnMe.quality) + 
 			" TIME: " + str(Time.get_ticks_msec() / 1000.0 - sTime)
@@ -170,7 +181,9 @@ func discharge(renderer, originalPos, sTime, finalColor, success):
 		renderer.modulate = finalColor#done
 		$AudioStreamPlayer2D.stream = FINISH_COOKING
 		$AudioStreamPlayer2D.play()
+		get_node("HealthBar").setHealthBar(0)
 	else:
+		get_node("HealthBar").setHealthBar(0)
 		print("Decommosion correctly")
 		resetCookStatus()
 		var fasterCook = 0
@@ -209,6 +222,7 @@ func discharge(renderer, originalPos, sTime, finalColor, success):
 
 	foodOnMe = null
 	started = false
+	
 	
 	
 	

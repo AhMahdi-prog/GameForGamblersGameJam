@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://gdScripts/appliance.gd" id="1_neh28"]
 [ext_resource type="Texture2D" uid="uid://0nm6i30r00pu" path="res://assets/sprites/qPrompt.png" id="2_5yxr4"]
 [ext_resource type="AudioStream" uid="uid://5pndyqn1t7du" path="res://assets/music/finishCooking.wav" id="4_mhurc"]
+[ext_resource type="Script" uid="uid://dej32wrrtba07" path="res://assets/scenes/health_bar.gd" id="5_706a7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mhurc"]
 size = Vector2(88, 86)
@@ -39,5 +40,23 @@ stream = ExtResource("4_mhurc")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1109788572 groups=["cuttingboard_Appliance", "stove_Appliance"]]
 position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_pqu0g")
+
+[node name="HealthBar" type="ColorRect" parent="." unique_id=1329744398]
+offset_left = -79.0
+offset_top = -73.0
+offset_right = 82.0
+offset_bottom = -51.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("5_706a7")
+
+[node name="GreenBar" type="ColorRect" parent="HealthBar" unique_id=327052615]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.30400002
+anchor_bottom = 0.30400002
+offset_top = -2.6880007
+offset_right = 4.0
+offset_bottom = 9.311999
+color = Color(0.050708726, 0.64529705, 0.17923622, 1)
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

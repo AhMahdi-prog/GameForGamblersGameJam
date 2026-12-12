@@ -9,3 +9,13 @@ res://assets/scenes/stove_gui.tscn
 res://gdScripts/stove_gui.gd
 res://assets/scenes/camera_2d.gd
 res://assets/scenes/rawMeat.tscn
+res://assets/scenes/menu.tscn
+res://assets/scenes/bread_uncut.tscn
+res://gdScripts/breadUncut.gd
+res://gdScripts/enemy.gd
+res://gdScripts/flashing.gd
+res://gdScripts/flashing_2.gd
+res://gdScripts/healthBar.gd
+res://gdScripts/playerRun.gd
+res://gdScripts/raw_meat.gd
+res://assets/scenes/health_bar.gd
