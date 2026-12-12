@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://b5hsb1frbsygx"]
+
+[ext_resource type="Script" uid="uid://crr52iqlt2v6y" path="res://gdScripts/playerRun.gd" id="1_7n0hx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ixch1"]
+height = 62.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_011tb"]
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dld1"]
+region = Rect2(96, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwbta"]
+region = Rect2(96, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbgfy"]
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqu0g"]
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cc23j"]
+region = Rect2(0, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixch1"]
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmcvr"]
+region = Rect2(48, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ap3be"]
+region = Rect2(48, 128, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aj52c"]
+region = Rect2(48, 192, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_td1wx"]
+region = Rect2(48, 256, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3mldf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_011tb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dld1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwbta")
+}],
+"loop": 1,
+"name": &"backWalk",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sbgfy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqu0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cc23j")
+}],
+"loop": 1,
+"name": &"frontWalk",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixch1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmcvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ap3be")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aj52c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_td1wx")
+}],
+"loop": 1,
+"name": &"sideWalk",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
+radius = 33.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=278356855]
+script = ExtResource("1_7n0hx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=38647978]
+shape = SubResource("CapsuleShape2D_ixch1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=631105603]
+texture_filter = 3
+sprite_frames = SubResource("SpriteFrames_3mldf")
+animation = &"backWalk"
+
+[node name="InteractableArea" type="Area2D" parent="." unique_id=916125887]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableArea" unique_id=1783584262]
+shape = SubResource("CircleShape2D_3mldf")
+
+[connection signal="area_entered" from="InteractableArea" to="." method="_on_interactable_area_area_entered"]
+[connection signal="area_entered" from="InteractableArea" to="InteractableArea" method="_on_area_entered"]
+[connection signal="area_exited" from="InteractableArea" to="InteractableArea" method="_on_area_exited"]
+[connection signal="body_entered" from="InteractableArea" to="." method="_on_interactable_area_body_entered"]
