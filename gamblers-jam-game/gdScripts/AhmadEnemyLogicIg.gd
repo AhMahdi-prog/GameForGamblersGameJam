@@ -7,7 +7,6 @@ var playerPos: Vector2 = Vector2.ZERO
 var has_target: bool = true
 
 func moveLogic(redBar: ColorRect, enemy: CharacterBody2D) -> void:
-	print("Target: ", has_target, " | Speed: ", enemyCurrentStrength, " | Dist: ", enemy.global_position.distance_to(playerPos))
 
 	if is_instance_valid(redBar) and redBar.checkHealth():
 		enemy.queue_free()
