@@ -123,6 +123,7 @@ position = Vector2(0, -25)
 shape = SubResource("CapsuleShape2D_mhurc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=631105603]
+z_index = 1
 texture_filter = 3
 position = Vector2(0, -26)
 sprite_frames = SubResource("SpriteFrames_3mldf")

@@ -9,6 +9,7 @@ var height = -70
 var holdingItem = false
 var simulatingThrow = false
 var rate = 14
+var inPlate: bool = false
 
 
 

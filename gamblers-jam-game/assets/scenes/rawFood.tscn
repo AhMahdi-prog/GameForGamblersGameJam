@@ -228,6 +228,7 @@ position = Vector2(3, 0)
 texture = ExtResource("5_1vy07")
 
 [node name="HealthBar" type="ColorRect" parent="." unique_id=1983552542]
+z_index = 20
 offset_left = -34.0
 offset_top = -77.0
 offset_right = 127.0
@@ -237,6 +238,7 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("6_1vy07")
 
 [node name="GreenBar" type="ColorRect" parent="HealthBar" unique_id=1716794509]
+z_index = 21
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.30400002
@@ -244,4 +246,4 @@ anchor_bottom = 0.30400002
 offset_top = -2.6880007
 offset_right = 4.0
 offset_bottom = 9.311999
-color = Color(0.2558185, 0.56033427, 0.8018139, 1)
+color = Color(0.0094263805, 0.07349468, 0.12123916, 1)

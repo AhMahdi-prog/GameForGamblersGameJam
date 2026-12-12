@@ -1,7 +1,7 @@
 extends Sprite2D
 
 var parent
-var fade_speed: float = 3
+var fade_speed: float = 6
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	parent = get_parent()

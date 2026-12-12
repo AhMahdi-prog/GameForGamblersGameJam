@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dstwnb5a3auyn" path="res://assets/scenes/stove.tscn" id="3_0ejtv"]
 [ext_resource type="PackedScene" uid="uid://disb7b7t4fhlk" path="res://assets/scenes/uncut.tscn" id="4_6khq1"]
 [ext_resource type="PackedScene" uid="uid://c7pr077uj02h3" path="res://assets/scenes/cuttingboard.tscn" id="6_xoos5"]
+[ext_resource type="PackedScene" uid="uid://dy4ntljogpafs" path="res://assets/scenes/plate.tscn" id="7_lyog1"]
 
 [node name="Level1" type="Node2D" unique_id=2027065267]
 
@@ -44,3 +45,6 @@ position = Vector2(-9.000001, 284)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Player/Camera2D" unique_id=442968123]
 position = Vector2(-7, -3)
+
+[node name="Plate" parent="." unique_id=566285936 instance=ExtResource("7_lyog1")]
+position = Vector2(-297, -82)
