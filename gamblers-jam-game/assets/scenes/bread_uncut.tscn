@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://disb7b7t4fhlk"]
+
+[ext_resource type="Script" uid="uid://dynuypdcfues5" path="res://gdScripts/breadUncut.gd" id="1_mmpcs"]
+[ext_resource type="Texture2D" uid="uid://d2mu4vs2iqgcx" path="res://icon.svg" id="2_xpskk"]
+[ext_resource type="Texture2D" uid="uid://bs2ewatbti54k" path="res://assets/sprites/ePrompt.png" id="3_6x8du"]
+[ext_resource type="Texture2D" uid="uid://b2axijc7ngqj0" path="res://assets/sprites/bread1.png" id="4_mmpcs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
+radius = 27.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwsr6"]
+atlas = ExtResource("4_mmpcs")
+region = Rect2(0, 0, 264, 172)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3mldf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwsr6")
+}],
+"loop": 1,
+"name": &"rotate",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwsr6")
+}],
+"loop": 1,
+"name": &"still",
+"speed": 20.0
+}]
+
+[node name="RawBread" type="Node2D" unique_id=1546290445 groups=["bread", "uncutFood"]]
+script = ExtResource("1_mmpcs")
+
+[node name="Flashing" type="Sprite2D" parent="." unique_id=679285058]
+visible = false
+modulate = Color(2.2140146e-06, 0.9892909, 0.45294946, 1)
+visibility_layer = 3
+z_index = -1
+position = Vector2(-0.34374982, 0)
+scale = Vector2(0.35400394, 0.3544922)
+texture = ExtResource("2_xpskk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1599795689]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1902311310]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_3mldf")
+
+[node name="Flashing2" type="Sprite2D" parent="." unique_id=1969693692]
+visible = false
+modulate = Color(1, 0.98937523, 1, 0.48800004)
+visibility_layer = 3
+position = Vector2(16, -15)
+scale = Vector2(0.07854934, 0.08637969)
+texture = ExtResource("3_6x8du")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1276109842]
+position = Vector2(0.9999995, -5)
+scale = Vector2(0.22159095, 0.24999999)
+sprite_frames = SubResource("SpriteFrames_3mldf")
+animation = &"rotate"
