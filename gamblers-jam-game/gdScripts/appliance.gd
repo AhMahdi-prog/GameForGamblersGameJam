@@ -2,19 +2,19 @@ extends Node2D
 var is_active: bool = false
 var started: bool = false
 var foodOnMe
-var timer = 12
+@export var timer = 12
 var mag  = 4
 var dingTime = 0.2
 var yOff = 58
 const FINISH_COOKING = preload("uid://5pndyqn1t7du")
-const STOVE_SFX_1 = preload("uid://bns6j4jv6v70f")
+@export var STOVE_SFX_1 = preload("uid://bns6j4jv6v70f")
 const INCORRECT_THING = preload("uid://cxwv48kqcstti")
 var gui
-var strength = 0.14
+var strength = 0.35
 var originalPos: Vector2
 var sTime: int = 0
 var finalColor
-var pDamp = 16
+var pDamp = 9
 
 
 @export var applianceIndex: int = 1; #0 is stove, 1 is cutting board, we probably will add more
@@ -145,7 +145,7 @@ func startProcess():
 		var fractionDone = (Time.get_ticks_msec() / 1000.0 - sTime + timeSave)/timer
 		
 		bar.setHealthBar(fractionDone)
-		gBar.color = lerp(Color.GREEN,Color.RED,fractionDone)
+		gBar.color = lerp(Color.GREEN,Color.ORANGE_RED,fractionDone)
 
 		
 		
@@ -180,14 +180,26 @@ func discharge(rendererReal, originalPos, sTime, finalColor, success):
 	is_active = false
 	print(success)
 	if(success):
+		print("Succeeded")
+		sTime = Time.get_ticks_msec() / 1000.0
+		
 		changeType()
 		rendererReal.modulate = finalColor#done
 		$AudioStreamPlayer2D.stream = FINISH_COOKING
 		$AudioStreamPlayer2D.play()
+		while(Time.get_ticks_msec() / 1000.0 - sTime < 0.2):
+			await get_tree().process_frame
+
+			foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
+			
+			
+		get_node("HealthBar").setHealthBar(0)
+		
 		
 	else:
 		get_node("HealthBar").setHealthBar(0)
-		print("Decommosion correctly")
+		foodOnMe.quality = foodOnMe.maxQuality;
+		print("Failed")
 		resetCookStatus()
 		var fasterCook = 0
 		$AudioStreamPlayer2D.stream = INCORRECT_THING
@@ -221,8 +233,7 @@ func discharge(rendererReal, originalPos, sTime, finalColor, success):
 	foodOnMe = null
 	started = false
 	
-	
-	
+
 	
 	
 	

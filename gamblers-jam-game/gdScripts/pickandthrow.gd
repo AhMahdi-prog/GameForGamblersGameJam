@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 			simulatingThrow = false
 			#appliance.foodOnMe = null
 			
-		else:
+		elif(!appliance.started):
 			print("should be thrown onto appliance")
 			food_node.position = appliance.position + Vector2(0,height/2)
 			
@@ -59,8 +59,8 @@ func _process(delta: float) -> void:
 	
 	if(food_highlight != null):
 		
-		if(frame):
-			food_highlight.visible = !food_highlight.visible
+
+		food_highlight.visible = !food_highlight.visible
 
 		if(holdingItem):
 			var weight = clamp(rate* delta, 0.0, 1.0)

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://wfmbso8h34dt"]
 
-[ext_resource type="PackedScene" uid="uid://p8wxnojuicvj" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_14qug"]
-[ext_resource type="PackedScene" uid="uid://cmxs87q74d0i8" path="res://assets/scenes/rawMeat.tscn" id="2_4g7pb"]
+[ext_resource type="PackedScene" uid="uid://daudyyair0fws" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_14qug"]
+[ext_resource type="PackedScene" uid="uid://cmxs87q74d0i8" path="res://assets/scenes/rawFood.tscn" id="2_4g7pb"]
 [ext_resource type="PackedScene" uid="uid://citi3hy0p2vkx" path="res://assets/scenes/stove_gui.tscn" id="2_6khq1"]
 [ext_resource type="PackedScene" uid="uid://dstwnb5a3auyn" path="res://assets/scenes/stove.tscn" id="3_0ejtv"]
-[ext_resource type="PackedScene" uid="uid://disb7b7t4fhlk" path="res://assets/scenes/bread_uncut.tscn" id="4_6khq1"]
+[ext_resource type="PackedScene" uid="uid://disb7b7t4fhlk" path="res://assets/scenes/uncut.tscn" id="4_6khq1"]
 [ext_resource type="PackedScene" uid="uid://c7pr077uj02h3" path="res://assets/scenes/cuttingboard.tscn" id="6_xoos5"]
 
 [node name="Level1" type="Node2D" unique_id=2027065267]
