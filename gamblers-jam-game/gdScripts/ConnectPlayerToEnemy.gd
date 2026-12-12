@@ -7,5 +7,8 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	enemy1.getXnY(Me.position)
+func _process(_delta: float) -> void:
+	if is_instance_valid(enemy1) and is_instance_valid(Me):
+		enemy1.getXnY(Me.position)
+	elif is_instance_valid(enemy1):
+		enemy1.changeHasTarget(false)

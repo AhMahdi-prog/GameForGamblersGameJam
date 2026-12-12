@@ -1,32 +1,34 @@
 extends CharacterBody2D
 
-@onready var timer : Timer = $Timer
+@onready var timer: Timer = %T12324
+@onready var redBar: ColorRect = $CollisionShape2D/Sprite2D/healthBar/RedBar
+@onready var actualEnemy: AnimatedSprite2D = $CollisionShape2D/AnimatedSprite2D
 
-var enemyMaxSpeedStrength = 600.0
-var enemyMinSpeedStrength = 200.0
-var enemyCurrentStrength = 0.0
-var playerPos := Vector2.ZERO
+# Each enemy gets its own independent copy of the logic and variables
+var logic := AhmadEnemyLogicIG.new()
+
 func _ready() -> void:
-	timer.start(10)
-	timer.wait_time = 1.0      
-	timer.one_shot = false     
-	timer.start()
-func getXnY(pP : Vector2):
-	playerPos = pP
+	if is_instance_valid(timer):
+		if not timer.timeout.is_connected(_on_timer_timeout):
+			timer.timeout.connect(_on_timer_timeout)
+		timer.one_shot = false
+		timer.start()
+	logic.moveLogic(redBar, self)
 
 func _physics_process(delta: float) -> void:
-	var direction := (playerPos - position).normalized()
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-
-	
-	velocity = direction * enemyCurrentStrength
-
-	move_and_slide()
-
+	logic.moveLogic(redBar, self)
 
 func _on_timer_timeout() -> void:
-	if enemyCurrentStrength < enemyMinSpeedStrength or enemyCurrentStrength < enemyMaxSpeedStrength:
-		enemyCurrentStrength += 30;
-	if enemyCurrentStrength > enemyMaxSpeedStrength:
-		enemyCurrentStrength -+ 30;
+	logic.enemyCurrentStrength = min(logic.enemyCurrentStrength + 15.0, logic.enemyMaxSpeedStrength)
+
+func getXnY(playerPos: Vector2) -> void:
+	logic.playerPos = playerPos
+
+func changeHasTarget(has_target: bool) -> void:
+	logic.has_target = has_target
+	#For later but what if I make a group that if 
+	#I collife with and I just pressed mouse than 
+	#They acept damage because I just "punched" them
+	#I can punch enemies so like I can just use the pre
+	#existing zombie group I think
+	pass

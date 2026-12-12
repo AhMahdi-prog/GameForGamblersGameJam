@@ -1,15 +1,23 @@
 [gd_scene format=3 uid="uid://o5y0ejg616ch"]
 
-[ext_resource type="PackedScene" uid="uid://daudyyair0fws" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_764en"]
+[ext_resource type="PackedScene" uid="uid://p8wxnojuicvj" path="res://assets/scenes/CharacterInFighingState.tscn" id="1_764en"]
 [ext_resource type="Script" uid="uid://nh81v1q478oj" path="res://gdScripts/ConnectPlayerToEnemy.gd" id="1_fthnn"]
 [ext_resource type="PackedScene" uid="uid://b4qu17iqxjnik" path="res://assets/scenes/EnemyTest.tscn" id="3_24m3x"]
+[ext_resource type="PackedScene" uid="uid://bfjnhuvciuthu" path="res://assets/scenes/generic_obstacle.tscn" id="3_j86e8"]
+[ext_resource type="PackedScene" uid="uid://dlup0lfh1r2ab" path="res://assets/scenes/test_lvl.tscn" id="4_24m3x"]
 
 [node name="Node2D" type="Node2D" unique_id=964583383]
 script = ExtResource("1_fthnn")
+
+[node name="TestLvl" parent="." unique_id=697291798 instance=ExtResource("4_24m3x")]
+position = Vector2(-57, 46)
+
+[node name="GenericObstacle" parent="TestLvl" unique_id=1993644500 groups=["obstacles"] instance=ExtResource("3_j86e8")]
+position = Vector2(214, 140)
 
 [node name="Character" parent="." unique_id=278356855 instance=ExtResource("1_764en")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=833917387]
 
-[node name="Enemy1" parent="." unique_id=1634361938 instance=ExtResource("3_24m3x")]
+[node name="Enemy1" parent="." unique_id=1634361938 groups=["zombies"] instance=ExtResource("3_24m3x")]
 position = Vector2(416, 296)

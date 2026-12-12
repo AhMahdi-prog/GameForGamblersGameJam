@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://daudyyair0fws"]
+[gd_scene format=3 uid="uid://p8wxnojuicvj"]
 
 [ext_resource type="Script" uid="uid://bv4q2p7yysnnl" path="res://gdScripts/playerRun.gd" id="1_rqn2m"]
 [ext_resource type="Script" uid="uid://bwr6trrk6kkkw" path="res://gdScripts/healthBar.gd" id="2_34wgu"]
@@ -21,9 +21,9 @@ offset_top = -20.0
 offset_right = 16.0
 offset_bottom = 16.0
 
-[node name="healthBar" type="Node2D" parent="." unique_id=475395927]
+[node name="healthBar" type="Node2D" parent="CollisionShape2D/Sprite2D" unique_id=475395927]
 
-[node name="RedBar" type="ColorRect" parent="healthBar" unique_id=958597330]
+[node name="RedBar" type="ColorRect" parent="CollisionShape2D/Sprite2D/healthBar" unique_id=958597330]
 offset_left = -24.0
 offset_top = -48.0
 offset_right = 16.0
@@ -31,8 +31,15 @@ offset_bottom = -8.0
 color = Color(0.628596, 0.058711044, 0.10261782, 1)
 script = ExtResource("2_34wgu")
 
-[node name="GreenBar" type="ColorRect" parent="healthBar/RedBar" unique_id=2111911413]
+[node name="GreenBar" type="ColorRect" parent="CollisionShape2D/Sprite2D/healthBar/RedBar" unique_id=2111911413]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 color = Color(0, 0.479658, 0.1642816, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=651871352]
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1353482588]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
