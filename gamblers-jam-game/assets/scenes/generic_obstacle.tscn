@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bfjnhuvciuthu"]
+
+[ext_resource type="Script" uid="uid://ca1gewdrgxl32" path="res://gdScripts/generic_obstacle.gd" id="1_ykhql"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jmyi"]
+
+[node name="GenericObstacle" type="Node2D" unique_id=1993644500]
+script = ExtResource("1_ykhql")
+horizontal = true
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=732436147 groups=["obstacles"]]
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=1917159430]
+shape = SubResource("RectangleShape2D_0jmyi")
+
+[node name="rayCastUp" type="RayCast2D" parent="AnimatableBody2D/CollisionShape2D" unique_id=882136155]
+target_position = Vector2(0, -24)
+
+[node name="rayCastDown" type="RayCast2D" parent="AnimatableBody2D/CollisionShape2D" unique_id=1246649130]
+target_position = Vector2(0, 24)
+
+[node name="rayCastLeft" type="RayCast2D" parent="AnimatableBody2D/CollisionShape2D" unique_id=2060233401]
+target_position = Vector2(-24, 0)
+
+[node name="rayCastRight" type="RayCast2D" parent="AnimatableBody2D/CollisionShape2D" unique_id=2102808742]
+target_position = Vector2(24, 0)
+
+[node name="ColorRect" type="ColorRect" parent="AnimatableBody2D/CollisionShape2D" unique_id=190968549]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0

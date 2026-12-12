@@ -1,25 +1,34 @@
 extends CharacterBody2D
 
-@onready var timer : Timer = $Timer
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+@onready var timer: Timer = %T12324
+@onready var redBar: ColorRect = $CollisionShape2D/Sprite2D/healthBar/RedBar
+@onready var actualEnemy: AnimatedSprite2D = $CollisionShape2D/AnimatedSprite2D
 
+# Each enemy gets its own independent copy of the logic and variables
+var logic := AhmadEnemyLogicIG.new()
+
+func _ready() -> void:
+	if is_instance_valid(timer):
+		if not timer.timeout.is_connected(_on_timer_timeout):
+			timer.timeout.connect(_on_timer_timeout)
+		timer.one_shot = false
+		timer.start()
+	logic.moveLogic(redBar, self)
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	logic.moveLogic(redBar, self)
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+func _on_timer_timeout() -> void:
+	logic.enemyCurrentStrength = min(logic.enemyCurrentStrength + 15.0, logic.enemyMaxSpeedStrength)
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+func getXnY(playerPos: Vector2) -> void:
+	logic.playerPos = playerPos
 
-	move_and_slide()
+func changeHasTarget(has_target: bool) -> void:
+	logic.has_target = has_target
+	#For later but what if I make a group that if 
+	#I collife with and I just pressed mouse than 
+	#They acept damage because I just "punched" them
+	#I can punch enemies so like I can just use the pre
+	#existing zombie group I think
+	pass
