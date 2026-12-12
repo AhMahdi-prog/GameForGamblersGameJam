@@ -8,6 +8,7 @@ var dingTime = 0.2
 var yOff = 58
 const FINISH_COOKING = preload("uid://5pndyqn1t7du")
 @export var STOVE_SFX_1 = preload("uid://bns6j4jv6v70f")
+@export var STOVE_SFX_2 = preload("uid://bns6j4jv6v70f")
 const INCORRECT_THING = preload("uid://cxwv48kqcstti")
 var gui
 var strength = 0.35
@@ -15,8 +16,8 @@ var originalPos: Vector2
 var sTime: int = 0
 var finalColor
 var pDamp = 9
-
-
+var canv
+var cam
 @export var applianceIndex: int = 1; #0 is stove, 1 is cutting board, we probably will add more
 
 
@@ -132,6 +133,11 @@ func startProcess():
 	var timeSave = 0
 	var bar = get_node("HealthBar")
 	var gBar = bar.get_node("GreenBar")
+	$AudioStreamPlayer2D2.stream = STOVE_SFX_2
+	$AudioStreamPlayer2D2.play()
+	
+	canv = get_tree().current_scene.get_node("Player").get_node("Camera2D").get_node("CanvasModulate")
+	cam = canv.get_parent()
 	while(Time.get_ticks_msec() / 1000.0 - sTime + timeSave < timer 
 		&& is_active):
 		
@@ -148,7 +154,8 @@ func startProcess():
 		gBar.color = lerp(Color.GREEN,Color.ORANGE_RED,fractionDone)
 
 		
-		
+
+		$AudioStreamPlayer2D2.volume_linear = min((gui.cookingLevel/10),0.6)
 		
 		timeSave += (gui.cookingLevel/pDamp)/timer
 		
@@ -156,6 +163,11 @@ func startProcess():
 		foodOnMe.position = originalPos + Vector2(randf()*mag,randf()*mag)
 		foodOnMe.quality -= (gui.cookingLevel)/timer*strength;
 		$AudioStreamPlayer2D.pitch_scale = 1 + (gui.cookingLevel/pDamp)
+		
+		
+		canv.color = Color(1, 1-(gui.cookingLevel-1)/10, 1-gui.cookingLevel/10,1.0)
+		cam.offset = Vector2(randf()*gui.cookingLevel,randf()*gui.cookingLevel)
+		
 		
 		#print(str(Time.get_ticks_msec() / 1000.0 - sTime) + "/" + str(timer) + "seconds elapsed")
 		print("NEW FOOD QUALITY: " + str(foodOnMe.quality) + 
@@ -175,8 +187,10 @@ func startProcess():
 	
 	
 func discharge(rendererReal, originalPos, sTime, finalColor, success):
+	$AudioStreamPlayer2D2.stop()
 	$AudioStreamPlayer2D.pitch_scale = 1
-	
+	canv.color = Color(1, 1, 1,1.0)
+	cam.offset = Vector2(0,0)
 	is_active = false
 	print(success)
 	if(success):

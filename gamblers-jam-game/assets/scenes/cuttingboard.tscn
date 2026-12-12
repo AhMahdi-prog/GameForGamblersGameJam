@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7pr077uj02h3"]
 
 [ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://gdScripts/appliance.gd" id="1_ndi3c"]
+[ext_resource type="AudioStream" uid="uid://b4db7wwoh6ytx" path="res://assets/music/MAXCOOK.wav" id="2_2tee8"]
 [ext_resource type="Texture2D" uid="uid://t0dpbpyuwq3y" path="res://assets/sprites/pfpHead.png" id="2_ndi3c"]
 [ext_resource type="Texture2D" uid="uid://0nm6i30r00pu" path="res://assets/sprites/qPrompt.png" id="3_lwk8p"]
 [ext_resource type="AudioStream" uid="uid://5pndyqn1t7du" path="res://assets/music/finishCooking.wav" id="4_uccyc"]
@@ -16,6 +17,7 @@ size = Vector2(57, 48)
 
 [node name="CuttingBoard" type="Node2D" unique_id=311789046 groups=["stove_Appliance"]]
 script = ExtResource("1_ndi3c")
+STOVE_SFX_2 = ExtResource("2_2tee8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=659895709]
 scale = Vector2(0.2890625, 0.2890625)
@@ -68,5 +70,8 @@ offset_top = -2.6880007
 offset_right = 4.0
 offset_bottom = 9.311999
 color = Color(0.050708726, 0.64529705, 0.17923622, 1)
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=143770640]
+stream = ExtResource("4_uccyc")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

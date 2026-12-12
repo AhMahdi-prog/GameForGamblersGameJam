@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bjprn3s62diqa" path="res://assets/sprites/stove.png" id="1_5yxr4"]
 [ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://gdScripts/appliance.gd" id="1_neh28"]
+[ext_resource type="AudioStream" uid="uid://b4db7wwoh6ytx" path="res://assets/music/MAXCOOK.wav" id="2_706a7"]
 [ext_resource type="AudioStream" uid="uid://5pndyqn1t7du" path="res://assets/music/finishCooking.wav" id="4_mhurc"]
 [ext_resource type="Script" uid="uid://dej32wrrtba07" path="res://assets/scenes/health_bar.gd" id="5_706a7"]
 
@@ -17,6 +18,7 @@ size = Vector2(59, 60)
 [node name="Stove" type="Node2D" unique_id=311789046 groups=["stove_Appliance"]]
 script = ExtResource("1_neh28")
 timer = 18
+STOVE_SFX_2 = ExtResource("2_706a7")
 applianceIndex = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=659895709]
@@ -61,5 +63,8 @@ offset_top = -2.6880007
 offset_right = 4.0
 offset_bottom = 9.311999
 color = Color(0.050708726, 0.64529705, 0.17923622, 1)
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=501290511]
+stream = ExtResource("4_mhurc")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

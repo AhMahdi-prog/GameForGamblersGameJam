@@ -6,7 +6,7 @@ var cSpeed: Vector2 = Vector2(0,0)
 var speedIncrement := 20.0
 var accel = 12
 var reduce = 1
-@onready var animated_sprite_2d: AnimatedSprite2D = $CollisionShape2D/AnimatedSprite2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	motion_mode = MOTION_MODE_FLOATING

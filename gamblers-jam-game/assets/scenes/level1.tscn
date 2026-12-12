@@ -41,3 +41,6 @@ position_smoothing_speed = 20.0
 
 [node name="StoveGUI" parent="Player/Camera2D" unique_id=1825808060 instance=ExtResource("2_6khq1")]
 position = Vector2(-9.000001, 284)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Player/Camera2D" unique_id=442968123]
+position = Vector2(-7, -3)

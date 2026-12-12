@@ -5,7 +5,12 @@
 [ext_resource type="Script" uid="uid://dotfp08i22mmm" path="res://gdScripts/pickandthrow.gd" id="2_34wgu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ixch1"]
-height = 24.0
+radius = 6.0
+height = 18.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mhurc"]
+radius = 19.0
+height = 74.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_011tb"]
 atlas = ExtResource("2_011tb")
@@ -102,30 +107,27 @@ animations = [{
 "speed": 12.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mhurc"]
-radius = 19.0
-height = 74.0
-
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=278356855]
 script = ExtResource("1_rqn2m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=38647978]
 z_index = 10
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_ixch1")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=631105603]
-texture_filter = 3
-position = Vector2(0, -21)
-sprite_frames = SubResource("SpriteFrames_3mldf")
-animation = &"backWalk"
-frame_progress = 0.4644619
 
 [node name="InteractableArea" type="Area2D" parent="." unique_id=916125887]
 script = ExtResource("2_34wgu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableArea" unique_id=1783584262]
-position = Vector2(0, -15)
+position = Vector2(0, -25)
 shape = SubResource("CapsuleShape2D_mhurc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=631105603]
+texture_filter = 3
+position = Vector2(0, -26)
+sprite_frames = SubResource("SpriteFrames_3mldf")
+animation = &"backWalk"
+frame_progress = 0.4644619
 
 [connection signal="area_entered" from="InteractableArea" to="." method="_on_interactable_area_area_entered"]
 [connection signal="area_entered" from="InteractableArea" to="InteractableArea" method="_on_area_entered"]

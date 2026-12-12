@@ -11,3 +11,6 @@ res://assets/scenes/level1.tscn
 res://assets/scenes/rawFOod.tscn
 res://assets/scenes/rawFood.tscn
 res://assets/scenes/uncut.tscn
+res://gdScripts/stove_gui.gd
+res://assets/scenes/CharacterInFighingState.tscn
+res://gdScripts/playerRun.gd
