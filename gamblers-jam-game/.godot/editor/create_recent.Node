@@ -1,8 +1,0 @@
-ColorRect
-CollisionShape2D
-CharacterBody2D
-Sprite2D
-Camera2D
-StaticBody2D
-Button
-Label
