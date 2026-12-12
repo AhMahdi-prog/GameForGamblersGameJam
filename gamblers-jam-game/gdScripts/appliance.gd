@@ -59,7 +59,7 @@ func _process(delta: float) -> void:
 				is_active = false
 				
 				sTime  = Time.get_ticks_msec() / 1000.0
-				while(Time.get_ticks_msec() / 1000.0 - sTime < 2):
+				while(Time.get_ticks_msec() / 1000.0 - sTime < 2 && is_active):
 					await get_tree().process_frame
 					foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
 	
@@ -106,6 +106,9 @@ func resetCookStatus():
 		foodOnMe.add_to_group("uncutFood")
 		
 	print(foodOnMe.get_groups())
+	
+	if(is_active == true):
+		is_active = false
 				
 		
 func startProcess():
@@ -171,17 +174,17 @@ func startProcess():
 	
 	
 	
-func discharge(renderer, originalPos, sTime, finalColor, success):
+func discharge(rendererReal, originalPos, sTime, finalColor, success):
 	$AudioStreamPlayer2D.pitch_scale = 1
 	
 	is_active = false
 	print(success)
 	if(success):
 		changeType()
-		renderer.modulate = finalColor#done
+		rendererReal.modulate = finalColor#done
 		$AudioStreamPlayer2D.stream = FINISH_COOKING
 		$AudioStreamPlayer2D.play()
-		get_node("HealthBar").setHealthBar(0)
+		
 	else:
 		get_node("HealthBar").setHealthBar(0)
 		print("Decommosion correctly")
@@ -190,7 +193,9 @@ func discharge(renderer, originalPos, sTime, finalColor, success):
 		$AudioStreamPlayer2D.stream = INCORRECT_THING
 		
 		$AudioStreamPlayer2D.play()
-		while((Time.get_ticks_msec() / 1000.0-fasterCook) - sTime < timer+0.2):
+		
+		sTime = Time.get_ticks_msec() / 1000.0
+		while(Time.get_ticks_msec() / 1000.0 - sTime < 0.2):
 			await get_tree().process_frame
 			if(foodOnMe == null):
 				continue
@@ -204,15 +209,8 @@ func discharge(renderer, originalPos, sTime, finalColor, success):
 
 	
 	
-	$AudioStreamPlayer2D.play()
-	foodOnMe.position = originalPos
-	while(Time.get_ticks_msec() / 1000.0 - sTime < timer+0.2):
-		await get_tree().process_frame
-		if(foodOnMe == null):
-			is_active = false
-			continue
-		foodOnMe.position = lerp(foodOnMe.position, position - Vector2(0,yOff), 0.1);
-		#print("BRO")
+
+	
 		
 		
 
