@@ -14,6 +14,7 @@ config/name="GamblersJamGame"
 run/main_scene="uid://wfmbso8h34dt"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+<<<<<<<HEADrun/main_scene="uid://5p1i67bj8xmh"
 
 [display]
 
@@ -38,6 +39,7 @@ bread=""
 uncutFood=""
 cutFood=""
 cuttingboard_Appliance=""
+plate=""
 
 [input]
 

@@ -1,7 +1,7 @@
 extends Node2D
 
 var is_active: bool = false
-var onScreenOffset = -138
+var onScreenOffset = -240
 var weight = 8
 var upper: Vector2
 var origin: Vector2
