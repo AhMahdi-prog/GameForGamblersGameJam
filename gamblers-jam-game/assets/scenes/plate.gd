@@ -1,6 +1,6 @@
 extends Node2D
 var fStack: Array[Node] = []
-
+var heightM: int = -45
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -9,4 +9,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	print(str(fStack))
+	var count = 0
+	for node in fStack:
+		node.position = position + Vector2(0,count*heightM+-40)
+		count += 1
 	pass
