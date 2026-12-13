@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dhead4i6vo11n"]
+
+[ext_resource type="Script" uid="uid://nh81v1q478oj" path="res://gdScripts/ConnectPlayerToEnemy.gd" id="1_bdn7f"]
+
+[node name="Mananger" type="Node2D" unique_id=1289943068]
+script = ExtResource("1_bdn7f")

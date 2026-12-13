@@ -21,6 +21,7 @@ func _on_timer_timeout() -> void:
 	logic.enemyCurrentStrength = min(logic.enemyCurrentStrength + 15.0, logic.enemyMaxSpeedStrength)
 
 func getXnY(playerPos: Vector2) -> void:
+	
 	logic.playerPos = playerPos
 
 func changeHasTarget(has_target: bool) -> void:
@@ -32,4 +33,5 @@ func changeHasTarget(has_target: bool) -> void:
 	#existing zombie group I think
 	pass
 func takeDamage():
+	print("TOOK DAMFGE")
 	redBar.decreaseHealthBar()

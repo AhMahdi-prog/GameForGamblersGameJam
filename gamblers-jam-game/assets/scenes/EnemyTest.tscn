@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bwr6trrk6kkkw" path="res://gdScripts/healthBar.gd" id="2_tu7n1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g6d2h"]
-size = Vector2(10, 20)
+size = Vector2(43, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w7a5x"]
 atlas = ExtResource("2_jl2qm")
@@ -54,7 +54,7 @@ animations = [{
 script = ExtResource("1_oc56e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2136750934]
-position = Vector2(5, 0)
+position = Vector2(21.5, 22)
 shape = SubResource("RectangleShape2D_g6d2h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=1297738703]
