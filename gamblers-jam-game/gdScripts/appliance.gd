@@ -26,7 +26,7 @@ func _ready() -> void:
 	
 	originalPos = position
 	gui = get_tree().current_scene.get_node("Player").get_node("Camera2D").get_node("StoveGUI")
-	
+	cam = get_tree().current_scene.get_node("Player").get_node("Camera2D")
 	canv = get_tree().current_scene.get_node("Player").get_node("Camera2D").get_node("CanvasModulate")
 
 
@@ -138,6 +138,7 @@ func startProcess():
 	
 	canv = get_tree().current_scene.get_node("Player").get_node("Camera2D").get_node("CanvasModulate")
 	cam = canv.get_parent()
+	sTime = Time.get_ticks_msec() / 1000.0
 	while(Time.get_ticks_msec() / 1000.0 - sTime + timeSave < timer 
 		&& is_active):
 		

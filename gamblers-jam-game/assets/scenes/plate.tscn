@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dmpd8ylm50cvk"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/propsTilemapv1.png" id="1_jcf13"]
-[ext_resource type="Script" path="res://assets/scenes/plate.gd" id="1_mtf5j"]
+[ext_resource type="Texture2D" uid="uid://b755brf7ew1fw" path="res://assets/sprites/propsTilemapv1.png" id="1_jcf13"]
+[ext_resource type="Script" uid="uid://dgp8dqhi0q0rb" path="res://assets/scenes/plate.gd" id="1_mtf5j"]
 [ext_resource type="Texture2D" uid="uid://0nm6i30r00pu" path="res://assets/sprites/qPrompt.png" id="2_nq5sa"]
 [ext_resource type="AudioStream" uid="uid://5pndyqn1t7du" path="res://assets/music/finishCooking.wav" id="3_3bkoa"]
-[ext_resource type="Script" path="res://assets/scenes/health_bar.gd" id="6_vlcpl"]
+[ext_resource type="Script" uid="uid://dlpm78dat75iq" path="res://assets/scenes/health_bar.gd" id="6_vlcpl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_el51w"]
 size = Vector2(56, 39)
@@ -16,6 +16,7 @@ size = Vector2(23, 12)
 script = ExtResource("1_mtf5j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1845229377]
+scale = Vector2(2, 2)
 texture = ExtResource("1_jcf13")
 region_enabled = true
 region_rect = Rect2(160, 128, 32, 32)
@@ -40,6 +41,7 @@ stream = ExtResource("3_3bkoa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=459233599 groups=["cuttingboard_Appliance", "stove_Appliance"]]
 position = Vector2(-1.5, 2)
+scale = Vector2(1e-05, 1e-05)
 shape = SubResource("RectangleShape2D_xw67q")
 
 [node name="HealthBar" type="ColorRect" parent="." unique_id=288247130]
