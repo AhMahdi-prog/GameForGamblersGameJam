@@ -12,9 +12,11 @@ var rate = 14
 var inPlate: bool = false
 
 var plate
+const ZOMBIE_PUNCH = preload("res://assets/music/Zombie_punch.wav")
 
 
 var appliance
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -40,7 +42,9 @@ func _process(delta: float) -> void:
 			#appliance.foodOnMe = null
 			
 		elif(!appliance.started):
+			get_node("AudioStreamPlayer2D").play()
 			print("should be thrown onto appliance")
+			
 			food_node.position = appliance.position + Vector2(0,height/2)
 			
 			holdingItem = false
@@ -55,10 +59,12 @@ func _process(delta: float) -> void:
 	if(inPlate && plate != null && Input.is_action_just_pressed("interact") && holdingItem):
 		print("place the " + str(food_node))
 		plate.fStack.append(food_node)
+		get_node("AudioStreamPlayer2D").play()
 		holdingItem = false
 		simulatingThrow = true
 		forgetFood()
 	elif Input.is_action_just_pressed("interact") and holdingItem:
+		get_node("AudioStreamPlayer2D").play()
 		print("throw")
 		holdingItem = false
 		simulatingThrow = true
@@ -118,7 +124,7 @@ func _on_area_entered(area: Area2D) -> void:
 		
 
 		
-	if (area.get_parent().is_in_group("rawFood") or area.get_parent().is_in_group("cookedFood")) and !holdingItem:
+	if (area.get_parent().is_in_group("FINALbun") or area.get_parent().is_in_group("rawFood") or area.get_parent().is_in_group("cookedFood")) and !holdingItem:
 		print("raw area")
 		food_node = area.get_parent()
 		

@@ -18,7 +18,7 @@ func _physics_process(delta: float) -> void:
 	logic.moveLogic(redBar, self)
 
 func _on_timer_timeout() -> void:
-	logic.enemyCurrentStrength = min(logic.enemyCurrentStrength + 15.0, logic.enemyMaxSpeedStrength)
+	logic.enemyCurrentStrength = min(logic.enemyCurrentStrength + 1.0, logic.enemyMaxSpeedStrength)
 
 func getXnY(playerPos: Vector2) -> void:
 	

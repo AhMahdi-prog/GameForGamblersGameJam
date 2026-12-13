@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bv4q2p7yysnnl" path="res://gdScripts/playerRun.gd" id="1_rqn2m"]
 [ext_resource type="Texture2D" uid="uid://cr65amg0cxl3b" path="res://assets/sprites/sprite_sheet_so_far_png.png" id="2_011tb"]
 [ext_resource type="Script" uid="uid://dotfp08i22mmm" path="res://gdScripts/pickandthrow.gd" id="2_34wgu"]
+[ext_resource type="AudioStream" uid="uid://bmrlmefy1dt8l" path="res://assets/music/Zombie_punch.wav" id="3_pqu0g"]
 [ext_resource type="Script" uid="uid://bwr6trrk6kkkw" path="res://gdScripts/healthBar.gd" id="4_sbgfy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
@@ -282,6 +283,10 @@ script = ExtResource("2_34wgu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1023977891]
 shape = SubResource("CircleShape2D_3mldf")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Area2D" unique_id=1110917408]
+position = Vector2(-29, -52)
+stream = ExtResource("3_pqu0g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1375240807]
 sprite_frames = SubResource("SpriteFrames_g6d2h")

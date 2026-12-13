@@ -3,32 +3,37 @@
 [ext_resource type="Script" uid="uid://dynuypdcfues5" path="res://gdScripts/breadUncut.gd" id="1_mmpcs"]
 [ext_resource type="Texture2D" path="res://assets/sprites/selectWindowClean2t.png" id="2_mmpcs"]
 [ext_resource type="Texture2D" uid="uid://bs2ewatbti54k" path="res://assets/sprites/ePrompt.png" id="3_6x8du"]
-[ext_resource type="Texture2D" uid="uid://b2axijc7ngqj0" path="res://assets/sprites/bread1.png" id="4_mmpcs"]
-[ext_resource type="Script" path="res://assets/scenes/health_bar.gd" id="5_cwsr6"]
+[ext_resource type="Texture2D" uid="uid://buufgkf60sqq6" path="res://assets/sprites/moreFood.png" id="4_srd0h"]
+[ext_resource type="Script" uid="uid://dlpm78dat75iq" path="res://assets/scenes/health_bar.gd" id="5_cwsr6"]
+[ext_resource type="AudioStream" uid="uid://bmrlmefy1dt8l" path="res://assets/music/Zombie_punch.wav" id="6_srd0h"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
 radius = 27.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cwsr6"]
-atlas = ExtResource("4_mmpcs")
-region = Rect2(0, 0, 264, 172)
+[sub_resource type="AtlasTexture" id="AtlasTexture_e108c"]
+atlas = ExtResource("4_srd0h")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xemxn"]
+atlas = ExtResource("4_srd0h")
+region = Rect2(48, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3mldf"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cwsr6")
+"texture": SubResource("AtlasTexture_e108c")
 }],
 "loop": 1,
-"name": &"rotate",
+"name": &"cut",
 "speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cwsr6")
+"texture": SubResource("AtlasTexture_xemxn")
 }],
 "loop": 1,
-"name": &"still",
+"name": &"uncut",
 "speed": 20.0
 }]
 
@@ -61,7 +66,7 @@ texture = ExtResource("3_6x8du")
 position = Vector2(1.9999999, -4)
 scale = Vector2(0.20928033, 0.2354651)
 sprite_frames = SubResource("SpriteFrames_3mldf")
-animation = &"rotate"
+animation = &"uncut"
 
 [node name="HealthBar" type="ColorRect" parent="." unique_id=91112956]
 offset_left = -34.0
@@ -81,3 +86,6 @@ offset_top = -2.6880007
 offset_right = 4.0
 offset_bottom = 9.311999
 color = Color(0.2558185, 0.56033427, 0.8018139, 1)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=186014820]
+stream = ExtResource("6_srd0h")
