@@ -1,7 +1,7 @@
 extends Node2D
 
 var is_active: bool = false
-var onScreenOffset = -105
+var onScreenOffset = -240
 var weight = 8
 var upper: Vector2
 var origin: Vector2
@@ -12,9 +12,10 @@ var resist: float = 20
 var rotLimit: float = 100.0
 var maxBound: float = 10.0
 var originRot: float = 0.0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+
 	upper = position + Vector2(0,onScreenOffset)
 	origin = position
 	dial = get_node("Dial")
@@ -35,8 +36,11 @@ func _process(delta: float) -> void:
 	
 func evalRot():
 	cookingLevel = roundi(rad_to_deg((dial.get_rotation()-deg_to_rad(originRot))/4))*0.2
-	
+	if(cookingLevel < 0):
+		cookingLevel = 0
 	#print("current cooking level: " + str(cookingLevel))
+	
+	
 
 func boundDialRotation():
 	if(dial.rotation_degrees < -rotLimit):

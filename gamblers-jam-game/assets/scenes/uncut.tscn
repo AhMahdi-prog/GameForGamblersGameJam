@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dsrtqfg5wn7oo"]
+
+[ext_resource type="Script" uid="uid://dynuypdcfues5" path="res://gdScripts/breadUncut.gd" id="1_mmpcs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/selectWindowClean2t.png" id="2_mmpcs"]
+[ext_resource type="Texture2D" uid="uid://bs2ewatbti54k" path="res://assets/sprites/ePrompt.png" id="3_6x8du"]
+[ext_resource type="Texture2D" uid="uid://buufgkf60sqq6" path="res://assets/sprites/moreFood.png" id="4_srd0h"]
+[ext_resource type="Script" uid="uid://dlpm78dat75iq" path="res://assets/scenes/health_bar.gd" id="5_cwsr6"]
+[ext_resource type="AudioStream" uid="uid://bmrlmefy1dt8l" path="res://assets/music/Zombie_punch.wav" id="6_srd0h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
+radius = 27.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e108c"]
+atlas = ExtResource("4_srd0h")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xemxn"]
+atlas = ExtResource("4_srd0h")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3mldf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e108c")
+}],
+"loop": 1,
+"name": &"cut",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xemxn")
+}],
+"loop": 1,
+"name": &"uncut",
+"speed": 20.0
+}]
+
+[node name="RawBread" type="Node2D" unique_id=1546290445 groups=["bread", "uncutFood"]]
+script = ExtResource("1_mmpcs")
+
+[node name="Flashing" type="Sprite2D" parent="." unique_id=679285058]
+visible = false
+modulate = Color(0, 0.98803645, 0.45533067, 1)
+visibility_layer = 3
+z_index = 16
+position = Vector2(-0.34374982, 0)
+texture = ExtResource("2_mmpcs")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1599795689]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1902311310]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_3mldf")
+
+[node name="Flashing2" type="Sprite2D" parent="." unique_id=1969693692]
+visible = false
+modulate = Color(1, 0.98937523, 1, 0.48800004)
+visibility_layer = 3
+position = Vector2(16, -15)
+scale = Vector2(0.07854934, 0.08637969)
+texture = ExtResource("3_6x8du")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1276109842]
+position = Vector2(1.9999999, -4)
+scale = Vector2(0.20928033, 0.2354651)
+sprite_frames = SubResource("SpriteFrames_3mldf")
+animation = &"uncut"
+
+[node name="HealthBar" type="ColorRect" parent="." unique_id=91112956]
+offset_left = -34.0
+offset_top = -77.0
+offset_right = 127.0
+offset_bottom = -55.0
+rotation = -1.5707964
+color = Color(0, 0, 0, 1)
+script = ExtResource("5_cwsr6")
+
+[node name="GreenBar" type="ColorRect" parent="HealthBar" unique_id=1591678885]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.30400002
+anchor_bottom = 0.30400002
+offset_top = -2.6880007
+offset_right = 4.0
+offset_bottom = 9.311999
+color = Color(0.2558185, 0.56033427, 0.8018139, 1)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=186014820]
+stream = ExtResource("6_srd0h")

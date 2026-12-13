@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://dstwnb5a3auyn"]
 
-[ext_resource type="Texture2D" uid="uid://bjprn3s62diqa" path="res://assets/sprites/stove.png" id="1_5yxr4"]
 [ext_resource type="Script" uid="uid://dys010gd2vwow" path="res://gdScripts/appliance.gd" id="1_neh28"]
 [ext_resource type="Texture2D" uid="uid://0nm6i30r00pu" path="res://assets/sprites/qPrompt.png" id="2_5yxr4"]
 [ext_resource type="AudioStream" uid="uid://5pndyqn1t7du" path="res://assets/music/finishCooking.wav" id="4_mhurc"]
+[ext_resource type="Script" uid="uid://bwr6trrk6kkkw" path="res://gdScripts/healthBar.gd" id="5_706a7"]
+[ext_resource type="Texture2D" uid="uid://b755brf7ew1fw" path="res://assets/sprites/propsTilemapv1.png" id="5_p53ih"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mhurc"]
 size = Vector2(79.5, 86)
@@ -14,10 +15,6 @@ radius = 32.06244
 [node name="Stove" type="Node2D" unique_id=311789046 groups=["stove_Appliance"]]
 script = ExtResource("1_neh28")
 applianceIndex = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=659895709]
-scale = Vector2(0.2890625, 0.2890625)
-texture = ExtResource("1_5yxr4")
 
 [node name="Flashing" type="Sprite2D" parent="." unique_id=1713296053]
 visible = false
@@ -40,4 +37,40 @@ stream = ExtResource("4_mhurc")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1109788572 groups=["cuttingboard_Appliance", "stove_Appliance"]]
 shape = SubResource("CircleShape2D_n7bx4")
 
+[node name="HealthBar" type="ColorRect" parent="." unique_id=1083681019]
+offset_top = -48.0
+offset_right = 40.0
+offset_bottom = -8.0
+color = Color(0.628596, 0.058711044, 0.10261782, 1)
+script = ExtResource("5_706a7")
+metadata/_edit_use_anchors_ = true
+
+[node name="GreenBar" type="ColorRect" parent="HealthBar" unique_id=343388080]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0.479658, 0.1642816, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="T12324" type="Timer" parent="HealthBar" unique_id=723829716]
+unique_name_in_owner = true
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=1229584586]
+stream = ExtResource("4_mhurc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1796045616]
+position = Vector2(0, 5.0000005)
+scale = Vector2(2, 2)
+texture = ExtResource("5_p53ih")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1726299631]
+position = Vector2(0, -31)
+scale = Vector2(2, 2)
+texture = ExtResource("5_p53ih")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="HealthBar/T12324" to="HealthBar" method="_on_timer_timeout"]

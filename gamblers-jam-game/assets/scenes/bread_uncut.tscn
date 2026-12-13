@@ -3,14 +3,19 @@
 [ext_resource type="Script" uid="uid://dynuypdcfues5" path="res://gdScripts/breadUncut.gd" id="1_mmpcs"]
 [ext_resource type="Texture2D" uid="uid://d2mu4vs2iqgcx" path="res://icon.svg" id="2_xpskk"]
 [ext_resource type="Texture2D" uid="uid://bs2ewatbti54k" path="res://assets/sprites/ePrompt.png" id="3_6x8du"]
-[ext_resource type="Texture2D" uid="uid://b2axijc7ngqj0" path="res://assets/sprites/bread1.png" id="4_mmpcs"]
+[ext_resource type="Script" uid="uid://bwr6trrk6kkkw" path="res://gdScripts/healthBar.gd" id="5_cwsr6"]
+[ext_resource type="Texture2D" uid="uid://buufgkf60sqq6" path="res://assets/sprites/moreFood.png" id="5_xpskk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
 radius = 27.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cwsr6"]
-atlas = ExtResource("4_mmpcs")
-region = Rect2(0, 0, 264, 172)
+atlas = ExtResource("5_xpskk")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6x8du"]
+atlas = ExtResource("5_xpskk")
+region = Rect2(48, 48, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3mldf"]
 animations = [{
@@ -24,7 +29,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cwsr6")
+"texture": SubResource("AtlasTexture_6x8du")
 }],
 "loop": 1,
 "name": &"still",
@@ -58,7 +63,28 @@ scale = Vector2(0.07854934, 0.08637969)
 texture = ExtResource("3_6x8du")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1276109842]
+z_index = 20
 position = Vector2(0.9999995, -5)
-scale = Vector2(0.22159095, 0.24999999)
 sprite_frames = SubResource("SpriteFrames_3mldf")
 animation = &"rotate"
+
+[node name="HealthBar" type="ColorRect" parent="." unique_id=2095382322]
+z_index = 20
+offset_left = -42.0
+offset_top = 16.0
+offset_right = 119.0
+offset_bottom = 38.0
+rotation = -1.5707964
+color = Color(0, 0, 0, 1)
+script = ExtResource("5_cwsr6")
+
+[node name="GreenBar" type="ColorRect" parent="HealthBar" unique_id=2017732258]
+z_index = 21
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.30400002
+anchor_bottom = 0.30400002
+offset_top = -2.6880007
+offset_right = 4.0
+offset_bottom = 9.3119955
+color = Color(0.0094263805, 0.07349468, 0.12123916, 1)

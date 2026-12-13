@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://soay83ksxbpg"]
+
+[ext_resource type="Texture2D" uid="uid://b755brf7ew1fw" path="res://assets/sprites/propsTilemapv1.png" id="1_s5yhh"]
+[ext_resource type="Script" uid="uid://cvgvgr6qpehtx" path="res://plate.gd" id="1_uw33f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
+
+[node name="Plate" type="Node2D" unique_id=2080774417]
+script = ExtResource("1_uw33f")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=892161160]
+texture = ExtResource("1_s5yhh")
+region_enabled = true
+region_rect = Rect2(160, 128, 32, 32)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1161915742]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1627636221]
+shape = SubResource("CircleShape2D_3mldf")

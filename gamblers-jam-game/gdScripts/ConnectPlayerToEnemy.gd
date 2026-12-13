@@ -1,14 +1,20 @@
 extends Node2D
-@onready var Me : CharacterBody2D = $Character
-@onready var enemy1 : CharacterBody2D = $Enemy1
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+
+@onready var Me: CharacterBody2D = get_tree().get_first_node_in_group("player")
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if is_instance_valid(enemy1) and is_instance_valid(Me):
-		enemy1.getXnY(Me.position)
-	elif is_instance_valid(enemy1):
-		enemy1.changeHasTarget(false)
+	var has_player := is_instance_valid(Me)
+	
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if is_instance_valid(enemy):
+			if has_player:
+				enemy.getXnY(Me.position)
+			else:
+				enemy.changeHasTarget(false)
+	
+	
+	if has_player:
+		var hit_enemy: Node = Me.hitFromGuy()
+		if is_instance_valid(hit_enemy) and hit_enemy.has_method("takeDamage"):
+			hit_enemy.takeDamage()

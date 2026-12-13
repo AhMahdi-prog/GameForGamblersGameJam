@@ -19,9 +19,10 @@ func _physics_process(delta: float) -> void:
 	logic.moveLogic(redBar, self)
 
 func _on_timer_timeout() -> void:
-	logic.enemyCurrentStrength = min(logic.enemyCurrentStrength + 15.0, logic.enemyMaxSpeedStrength)
+	logic.enemyCurrentStrength = min(logic.enemyCurrentStrength + 1.0, logic.enemyMaxSpeedStrength)
 
 func getXnY(playerPos: Vector2) -> void:
+	
 	logic.playerPos = playerPos
 
 func changeHasTarget(has_target: bool) -> void:
@@ -32,3 +33,6 @@ func changeHasTarget(has_target: bool) -> void:
 	#I can punch enemies so like I can just use the pre
 	#existing zombie group I think
 	pass
+func takeDamage():
+	print("TOOK DAMFGE")
+	redBar.decreaseHealthBar()

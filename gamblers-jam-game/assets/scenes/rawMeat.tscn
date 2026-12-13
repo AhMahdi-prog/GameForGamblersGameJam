@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bs2ewatbti54k" path="res://assets/sprites/ePrompt.png" id="2_tfmfp"]
 [ext_resource type="Texture2D" uid="uid://dbd6lb8qydmns" path="res://assets/sprites/rawBeefMeatSheet.png" id="4_0trl5"]
 [ext_resource type="Texture2D" uid="uid://di5pdadac2dlq" path="res://assets/sprites/satDown.png" id="5_l1jeu"]
+[ext_resource type="Script" uid="uid://bwr6trrk6kkkw" path="res://gdScripts/healthBar.gd" id="6_1vy07"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3mldf"]
 radius = 27.0
@@ -226,3 +227,24 @@ texture = ExtResource("2_tfmfp")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1276109842]
 sprite_frames = SubResource("SpriteFrames_3mldf")
 animation = &"rotate"
+
+[node name="HealthBar" type="ColorRect" parent="." unique_id=1295346973]
+z_index = 20
+offset_left = -55.0
+offset_top = 24.0
+offset_right = 106.0
+offset_bottom = 46.0
+rotation = -1.5707964
+color = Color(0, 0, 0, 1)
+script = ExtResource("6_1vy07")
+
+[node name="GreenBar" type="ColorRect" parent="HealthBar" unique_id=1231838091]
+z_index = 21
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.30400002
+anchor_bottom = 0.30400002
+offset_top = -2.6880007
+offset_right = 4.0
+offset_bottom = 9.3119955
+color = Color(0.0094263805, 0.07349468, 0.12123916, 1)
