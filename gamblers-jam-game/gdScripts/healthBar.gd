@@ -16,13 +16,18 @@ func _process(delta: float) -> void:
 	self.delta = delta
 
 func decreaseHealthBar() -> void:
-	OGhealth = max(0.0, OGhealth - 100.0 * delta * times)
+	OGhealth = max(0.0, OGhealth + 100.0 * delta * times)
 	displayHealthBar()
 
 func displayHealthBar() -> void:
 	var current_width: float = max_width * (OGhealth / agreedHealth)
 	greenBar.size = Vector2(current_width, hFP)
 
+	
+	
+func setHealthBar(progress) -> void:
+	OGhealth = min(agreedHealth, agreedHealth*progress)
+	displayHealthBar()
 func checkHealth() -> bool:
 	return OGhealth <= 0.0
 

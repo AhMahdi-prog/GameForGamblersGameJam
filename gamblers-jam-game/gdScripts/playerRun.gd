@@ -1,8 +1,15 @@
 extends CharacterBody2D
 
+var speedLimit : float = 0.0
+var speed : float = 0.0
+var cSpeed: Vector2 = Vector2(0,0)
+var speedIncrement := 20.0
+var accel = 12
+var reduce = 1
+
 @export var walk_speed: float = 160.0
 @export var sprint_speed: float = 300.0
-@export var accel: float = 12.0
+
 
 @onready var raycast: RayCast2D = $RayCast2D
 @export var interact_distance: float = 40.0
@@ -18,6 +25,8 @@ var can_sprint: bool = true
 
 var otherStuff := UniversalThings.new()
 
+
+# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	motion_mode = MOTION_MODE_FLOATING
 	
@@ -26,55 +35,10 @@ func _ready() -> void:
 	
 	cooldown_timer.wait_time = 5.0
 	cooldown_timer.one_shot = true
+	
 
+	
 
-func _physics_process(delta: float) -> void:
-	var direction: Vector2 = Input.get_vector("goLeft", "goRight", "goUp", "goDown")
-	
-	
-	speed_limit = walk_speed
-	if Input.is_action_pressed("shift") and can_sprint and direction != Vector2.ZERO:
-		speed_limit = sprint_speed
-		if sprint_timer.is_stopped():
-			sprint_timer.start()
-	
-	
-	if direction == Vector2.ZERO:
-		speed_limit = 0.0
-		animated_sprite_2d.stop()
-		animated_sprite_2d.frame = 0
-	else:
-		# Point the RayCast2D in the player's current direction
-		raycast.target_position = direction.normalized() * interact_distance
-	
-		if abs(direction.y) > abs(direction.x):
-			if direction.y > 0:
-				animated_sprite_2d.play("frontWalk")
-			else:
-				animated_sprite_2d.play("backWalk")
-		else:
-			animated_sprite_2d.flip_h = direction.x < 0
-			animated_sprite_2d.play("sideWalk")
-	
-	
-	
-	var target_velocity: Vector2 = direction * speed_limit
-	current_velocity = current_velocity.lerp(target_velocity, accel * delta)
-	velocity = current_velocity
-	
-	move_and_slide()
-	
-	
-	for i in get_slide_collision_count():
-		var collision := get_slide_collision(i)
-		var collider := collision.get_collider()
-		
-		if collider and (collider.is_in_group("obstacles") or collider.is_in_group("zombies")):
-			if is_instance_valid(red_bar):
-				red_bar.decreaseHealthBar()
-				if red_bar.checkHealth():
-					global_position = Vector2.ZERO
-					red_bar.setHealth()
 
 
 func _on_timer_timeout() -> void:
@@ -86,3 +50,63 @@ func _on_cooldown_timeout() -> void:
 	can_sprint = true
 func hitFromGuy():
 	return otherStuff.damage(raycast)
+	
+
+
+	
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(delta: float) -> void:
+	var direction: Vector2 = Input.get_vector("goLeft", "goRight", "goUp", "goDown")
+	
+	
+	speedLimit = 160.0
+	if Input.is_action_pressed("shift"):
+		speedLimit = 300.0
+
+	if Input.is_action_pressed("goDown"):
+		animated_sprite_2d.play("frontWalk")
+	elif Input.is_action_pressed("goUp"):
+		animated_sprite_2d.play("backWalk")
+	elif Input.is_action_pressed("goRight"):
+		animated_sprite_2d.flip_h = false
+		animated_sprite_2d.play("sideWalk")
+	elif Input.is_action_pressed("goLeft"):
+		animated_sprite_2d.flip_h = true
+		animated_sprite_2d.play("sideWalk")
+
+	
+	
+		
+	
+	if direction == Vector2.ZERO:
+		animated_sprite_2d.pause()
+		animated_sprite_2d.stop()
+		animated_sprite_2d.frame = 0
+		animated_sprite_2d.frame_progress = 0.0
+		speedLimit = 0.0
+	
+		
+	if(direction.x > 0):
+		cSpeed.x = lerp(cSpeed.x,speedLimit*reduce,accel*delta)
+	elif(direction.x < 0):
+		cSpeed.x = lerp(cSpeed.x,-speedLimit*reduce,accel*delta)
+	else:
+		cSpeed.x = lerp(cSpeed.x,0.0,accel*delta)
+	
+	if(direction.y > 0):
+		cSpeed.y = lerp(cSpeed.y,speedLimit*reduce,accel*delta)
+	elif(direction.y < 0):
+		cSpeed.y = lerp(cSpeed.y,-speedLimit*reduce,accel*delta)
+	else:
+		cSpeed.y = lerp(cSpeed.y,0.0,accel*delta)
+	
+	if(direction.y != 0 and direction.x != 0):
+		reduce = 0.707
+	else:
+		reduce = 1
+	
+	velocity = cSpeed
+	
+	move_and_slide()
+#
