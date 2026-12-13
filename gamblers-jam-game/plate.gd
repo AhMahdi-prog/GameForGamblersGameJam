@@ -19,7 +19,27 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func checkBurger():
-	pass
+	var hasMeat = false
+	var hasLettuce = false
+	
+	if(fStack.size() < 4):
+		print("too small")
+		return
+		
+	if(!fStack[0].is_in_group("FINALbun")):
+		print("DEAD")
+		return
+	if(!(fStack[1].is_in_group("cookedFood"))):
+		if(fStack[1].is_in_group("meat")):
+			print("HASMEAT")
+			hasMeat = true
+		elif(fStack[1].is_in_group("bread")):
+			print("HASBREAD")
+			hasLettuce = true
+		
+		
+	print("success?")
+	return
 func _process(delta: float) -> void:
 	
 

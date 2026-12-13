@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://disb7b7t4fhlk" path="res://assets/scenes/bread_uncut.tscn" id="4_6khq1"]
 [ext_resource type="PackedScene" uid="uid://c7pr077uj02h3" path="res://assets/scenes/cuttingboard.tscn" id="6_xoos5"]
 [ext_resource type="PackedScene" uid="uid://b4qu17iqxjnik" path="res://assets/scenes/EnemyTest.tscn" id="7_lyog1"]
-[ext_resource type="Texture2D" uid="uid://thwiduguerl7" path="res://assets/sprites/cdeskBP.png" id="8_k3v2w"]
 [ext_resource type="PackedScene" uid="uid://dmpd8ylm50cvk" path="res://assets/scenes/plate.tscn" id="11_uki8p"]
 [ext_resource type="PackedScene" uid="uid://dhead4i6vo11n" path="res://mananger.tscn" id="12_khpyu"]
 [ext_resource type="Script" uid="uid://bwr6trrk6kkkw" path="res://gdScripts/healthBar.gd" id="13_egbb6"]
@@ -18,6 +17,8 @@
 [ext_resource type="Script" uid="uid://cp3uj10s7g0lb" path="res://assets/scenes/tile_map_layer.gd" id="15_5o48e"]
 [ext_resource type="PackedScene" uid="uid://4xp71ptyptd3" path="res://king.tscn" id="17_iemjl"]
 [ext_resource type="Texture2D" uid="uid://cfamc5vgydmtx" path="res://assets/sprites/text.png" id="18_ow024"]
+[ext_resource type="AudioStream" uid="uid://d2qgq0lim456p" path="res://assets/music/Death_jingle.wav" id="19_0nvoh"]
+[ext_resource type="PackedScene" uid="uid://cycmq4lc4abcs" path="res://assets/scenes/bun.tscn" id="19_16vj6"]
 [ext_resource type="AudioStream" uid="uid://cswox6owqreqn" path="res://assets/music/levelBGMHarpishorc23.mp3" id="19_jx24s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5o48e"]
@@ -75,16 +76,18 @@ position = Vector2(-7.000001, 350)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Player/Camera2D" unique_id=923425044]
 
-[node name="bg" type="Sprite2D" parent="Player/Camera2D" unique_id=152747916]
-position = Vector2(3.4999657, 4)
-scale = Vector2(0.45655274, 0.46517414)
-texture = ExtResource("8_k3v2w")
+[node name="ColorRect" type="ColorRect" parent="Player/Camera2D" unique_id=1398040429]
+offset_left = -328.0
+offset_top = -194.0
+offset_right = 331.0
+offset_bottom = 218.0
+color = Color(0, 0, 0, 1)
 
 [node name="RawBread" parent="." unique_id=2050620567 instance=ExtResource("4_6khq1")]
-position = Vector2(-190, -80)
+position = Vector2(44, 119)
 
 [node name="RawBread2" parent="." unique_id=1546290445 instance=ExtResource("4_6khq1")]
-position = Vector2(-84, -138)
+position = Vector2(-40, -170)
 
 [node name="RawBread4" parent="." unique_id=1821012312 instance=ExtResource("4_6khq1")]
 position = Vector2(-205, -172)
@@ -110,7 +113,7 @@ visible = false
 position = Vector2(1287, 84)
 
 [node name="Enemy2" parent="Zombies" unique_id=724366940 instance=ExtResource("7_lyog1")]
-position = Vector2(-319, -115)
+position = Vector2(-315, -173)
 
 [node name="Enemy3" parent="Zombies" unique_id=333247773 instance=ExtResource("7_lyog1")]
 position = Vector2(1159, 13)
@@ -162,3 +165,20 @@ autoplay = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=967246667]
 stream = ExtResource("19_jx24s")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=1406781191]
+stream = ExtResource("19_0nvoh")
+volume_db = -18.859
+autoplay = true
+
+[node name="RawBread5" parent="." unique_id=1116153215 instance=ExtResource("19_16vj6")]
+position = Vector2(60, -60)
+
+[node name="RawBread6" parent="." unique_id=156701793 instance=ExtResource("19_16vj6")]
+position = Vector2(359, 187)
+
+[node name="RawBread7" parent="." unique_id=943587141 instance=ExtResource("19_16vj6")]
+position = Vector2(411, 210)
+
+[node name="RawBread8" parent="." unique_id=799650721 instance=ExtResource("19_16vj6")]
+position = Vector2(-214, -125)

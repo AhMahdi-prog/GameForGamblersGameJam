@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func Animate():
 	#print(get_groups())
-	if(is_in_group("midCookFood")):
+	if(is_in_group("cutFood")):
 		$Sprite2D.play("still")
 		
 		
@@ -34,7 +34,7 @@ func Animate():
 		isOnAppliance = false
 		
 	bar.setHealthBar(quality/maxQuality)
-	gBar.color = lerp(Color.ORANGE_RED,Color.ROYAL_BLUE,quality/maxQuality)
+	gBar.color = lerp(Color.ORANGE_RED/2,Color.ROYAL_BLUE/2,quality/maxQuality)
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
