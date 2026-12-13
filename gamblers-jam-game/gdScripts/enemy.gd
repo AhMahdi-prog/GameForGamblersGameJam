@@ -4,7 +4,6 @@ extends CharacterBody2D
 @onready var redBar: ColorRect = $CollisionShape2D/Sprite2D/healthBar/RedBar
 @onready var actualEnemy: AnimatedSprite2D = $CollisionShape2D/AnimatedSprite2D
 
-# Each enemy gets its own independent copy of the logic and variables
 var logic := AhmadEnemyLogicIG.new()
 
 func _ready() -> void:
