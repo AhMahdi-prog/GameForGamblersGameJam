@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bipa5a6odx3wh"]
 
 [ext_resource type="PackedScene" uid="uid://wfmbso8h34dt" path="res://assets/scenes/levels/level1.tscn" id="1_cb66b"]
+[ext_resource type="PackedScene" uid="uid://b3r83siyeyedj" path="res://assets/scenes/levels/menu.tscn" id="1_i358u"]
 [ext_resource type="PackedScene" uid="uid://5axn35mjh0qu" path="res://assets/scenes/levels/tutorial.tscn" id="1_pkhv0"]
 [ext_resource type="PackedScene" uid="uid://b62v43w1bw0tf" path="res://assets/scenes/levels/level_2.tscn" id="3_i358u"]
 [ext_resource type="PackedScene" uid="uid://bh04q7dq58aeg" path="res://assets/scenes/levels/level_3.tscn" id="4_s2rys"]
@@ -14,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://d3t5obrg8lpqj" path="res://assets/scenes/levels/level_11.tscn" id="12_rojm1"]
 
 [node name="Game" type="Node2D" unique_id=1454367542]
+
+[node name="menu" parent="." unique_id=1177754999 instance=ExtResource("1_i358u")]
 
 [node name="tutorial" parent="." unique_id=683278962 instance=ExtResource("1_pkhv0")]
 
