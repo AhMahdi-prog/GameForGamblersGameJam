@@ -2,6 +2,7 @@ extends ColorRect
 @onready var greenBar: ColorRect = $GreenBar
 
 #sorry ahmad i might have borrowed your healthbar script
+#Naw u good were supposed to use eachothers scrupt and all
 
 var hFP: float = 10.0
 var max_width: float = 40.0
@@ -11,9 +12,6 @@ var times: float = 25.0
 var agreedHealth: float = 888.0
 
 func _ready() -> void:
-	
-
-	
 
 	self.size = Vector2(max_width, hFP)
 	greenBar.size = Vector2(0, hFP)

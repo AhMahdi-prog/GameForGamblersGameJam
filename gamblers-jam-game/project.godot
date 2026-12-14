@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GamblersJamGame"
-run/main_scene="uid://wfmbso8h34dt"
+run/main_scene="uid://bipa5a6odx3wh"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 <<<<<<<HEADrun/main_scene="uid://5p1i67bj8xmh"

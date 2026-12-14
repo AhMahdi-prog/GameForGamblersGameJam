@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bipa5a6odx3wh"]
+
+[ext_resource type="PackedScene" uid="uid://wfmbso8h34dt" path="res://assets/scenes/levels/level1.tscn" id="1_cb66b"]
+[ext_resource type="PackedScene" uid="uid://5axn35mjh0qu" path="res://assets/scenes/levels/tutorial.tscn" id="1_pkhv0"]
+[ext_resource type="PackedScene" uid="uid://b62v43w1bw0tf" path="res://assets/scenes/levels/level_2.tscn" id="3_i358u"]
+[ext_resource type="PackedScene" uid="uid://bh04q7dq58aeg" path="res://assets/scenes/levels/level_3.tscn" id="4_s2rys"]
+[ext_resource type="PackedScene" uid="uid://dx7e1whgvxrj1" path="res://assets/scenes/levels/level_4.tscn" id="5_fc420"]
+[ext_resource type="PackedScene" uid="uid://6hfarqaemrxr" path="res://assets/scenes/levels/level_5.tscn" id="6_kc0sw"]
+[ext_resource type="PackedScene" uid="uid://bfk8erbrwfrjg" path="res://assets/scenes/levels/level_6.tscn" id="7_fqk1v"]
+[ext_resource type="PackedScene" uid="uid://bhj4pljqt15nf" path="res://assets/scenes/levels/level_7.tscn" id="8_5jdip"]
+[ext_resource type="PackedScene" uid="uid://dftl60sh26o52" path="res://assets/scenes/levels/level_8.tscn" id="9_3cnnv"]
+[ext_resource type="PackedScene" uid="uid://hfsh0e8l6gdn" path="res://assets/scenes/levels/level_9.tscn" id="10_au80e"]
+[ext_resource type="PackedScene" uid="uid://ksu6figcf25q" path="res://assets/scenes/levels/level_10.tscn" id="11_52jqy"]
+[ext_resource type="PackedScene" uid="uid://d3t5obrg8lpqj" path="res://assets/scenes/levels/level_11.tscn" id="12_rojm1"]
+
+[node name="Game" type="Node2D" unique_id=1454367542]
+
+[node name="tutorial" parent="." unique_id=683278962 instance=ExtResource("1_pkhv0")]
+
+[node name="Level1" parent="." unique_id=2027065267 instance=ExtResource("1_cb66b")]
+
+[node name="level2" parent="." unique_id=1444361525 instance=ExtResource("3_i358u")]
+
+[node name="level3" parent="." unique_id=433531015 instance=ExtResource("4_s2rys")]
+
+[node name="level4" parent="." unique_id=1196131553 instance=ExtResource("5_fc420")]
+
+[node name="level5" parent="." unique_id=104123240 instance=ExtResource("6_kc0sw")]
+
+[node name="level6" parent="." unique_id=898821971 instance=ExtResource("7_fqk1v")]
+
+[node name="level7" parent="." unique_id=782621685 instance=ExtResource("8_5jdip")]
+
+[node name="level8" parent="." unique_id=761692685 instance=ExtResource("9_3cnnv")]
+
+[node name="level9" parent="." unique_id=1233992191 instance=ExtResource("10_au80e")]
+
+[node name="level10" parent="." unique_id=1980471165 instance=ExtResource("11_52jqy")]
+
+[node name="level11" parent="." unique_id=1529758469 instance=ExtResource("12_rojm1")]
