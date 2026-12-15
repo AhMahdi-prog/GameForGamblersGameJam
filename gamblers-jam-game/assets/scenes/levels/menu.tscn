@@ -1,24 +1,34 @@
 [gd_scene format=3 uid="uid://b3r83siyeyedj"]
 
+[ext_resource type="Script" uid="uid://dgn0eyrqi37ih" path="res://gdScripts/start_button.gd" id="1_404eh"]
+[ext_resource type="Script" uid="uid://bd0xjb7x3we7s" path="res://gdScripts/levels_button.gd" id="2_m5kw3"]
+[ext_resource type="Script" uid="uid://d0kxi5qag2gfu" path="res://gdScripts/settings_button.gd" id="3_2se7j"]
+
 [node name="Node2D" type="Node2D" unique_id=1177754999]
 
 [node name="StartButton" type="Button" parent="." unique_id=1489386484]
-offset_left = 307.0
-offset_top = 135.0
-offset_right = 753.0
-offset_bottom = 223.0
+offset_left = 364.0
+offset_top = 186.0
+offset_right = 689.0
+offset_bottom = 275.0
 text = "Start Game"
+script = ExtResource("1_404eh")
 
 [node name="LevelsButton" type="Button" parent="." unique_id=1871232011]
-offset_left = 303.0
-offset_top = 273.0
-offset_right = 749.0
-offset_bottom = 361.0
+offset_left = 358.0
+offset_top = 304.0
+offset_right = 685.0
+offset_bottom = 379.0
 text = "Levels"
+script = ExtResource("2_m5kw3")
 
 [node name="SettingsButton" type="Button" parent="." unique_id=1682056000]
-offset_left = 300.0
-offset_top = 417.0
-offset_right = 746.0
-offset_bottom = 505.0
+offset_left = 356.0
+offset_top = 411.0
+offset_right = 687.0
+offset_bottom = 485.0
 text = "Settings"
+script = ExtResource("3_2se7j")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1672777953]
+position = Vector2(508, 333)
